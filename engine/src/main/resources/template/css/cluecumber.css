@@ -710,21 +710,62 @@ h1, h2, h3, h4, h5 {
     padding-inline-start: 0;
 }
 
-.cluecumber-timing-info {
-    margin: 0;
-    display: grid;
+.cluecumber-timing {
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
+    width: 100%;
 }
 
-.cluecumber-timing-stat dt {
+.cluecumber-timing .cluecumber-kpi-rate-value {
+    min-width: 0;
+}
+
+.cluecumber-timing-info {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
     margin: 0;
-    font-size: var(--cluecumber-font-size-small);
-    font-weight: 600;
+}
+
+.cluecumber-timing-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid var(--cluecumber-border-color);
+    border-top: 3px solid color-mix(in srgb, var(--pico-muted-color) 45%, transparent);
+    border-radius: 0.5rem;
+    background: var(--cluecumber-surface-alt);
+}
+
+.cluecumber-timing-tile dt {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--pico-muted-color);
 }
 
-.cluecumber-timing-stat dd {
-    margin: 0.15rem 0 0;
+.cluecumber-timing-tile dd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-width: 0;
+}
+
+.cluecumber-timing-date {
+    font-size: 0.75rem;
+    color: var(--pico-muted-color);
+}
+
+.cluecumber-timing-time {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 .cluecumber-kpi {
@@ -995,6 +1036,10 @@ a.cluecumber-kpi-tile:is(:hover, :focus-visible) {
 
 .cluecumber-step-duration {
     grid-column: span 2;
+    align-self: center;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--pico-muted-color);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1035,7 +1080,7 @@ a.cluecumber-kpi-tile:is(:hover, :focus-visible) {
     min-width: var(--cluecumber-action-min-width);
 }
 
-.cluecumber-step-status { grid-column: span 1; }
+.cluecumber-step-status { grid-column: span 1; align-self: center; }
 .cluecumber-step-full { grid-column: span 12; }
 
 .cluecumber-list-item > .row > :is(.row, .scenarioDocstring, .cluecumber-step-full, .firstExceptionContainer),
@@ -1061,29 +1106,63 @@ a.cluecumber-kpi-tile:is(:hover, :focus-visible) {
     border-bottom: none;
 }
 
-.stepHookRow .cluecumber-step-name {
-    padding-inline-start: var(--cluecumber-step-hook-indent);
-}
-
 .row[class*="table-row-"].cluecumber-row--stripe {
     background-color: var(--cluecumber-row-stripe-bg);
 }
 
+.stepGroup-step > .stepHookRow {
+    grid-column: 1 / -1;
+    margin-inline-start: var(--cluecumber-step-hook-indent);
+    border-left: 1px solid var(--pico-muted-border-color);
+}
+
+.stepGroup-step > .stepHookRow:first-of-type {
+    margin-top: 0.4rem;
+}
+
+.cluecumber-card .stepGroup-step > .stepHookRow > .row[class*="table-row-"] {
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border: none;
+    background-color: transparent;
+}
+
+.cluecumber-card .stepGroup-step > .stepHookRow > .row[class*="table-row-"]:hover {
+    background-color: color-mix(in srgb, var(--pico-color) 4%, transparent);
+}
+
+.stepHookRow .cluecumber-step-name {
+    font-size: 0.8rem;
+}
+
 .stepHookPhase-label {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 3.5rem;
     color: var(--pico-muted-color);
-    font-weight: normal;
-    margin-inline-end: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
-.stepHookPhase-label::after {
-    content: "·";
-    margin-inline-start: 0.5rem;
-    color: var(--pico-muted-border-color);
+.stepHook-name {
+    min-width: 0;
+    font-style: italic;
+    overflow-wrap: anywhere;
 }
 
-.stepGroup-hasHooks.show:has(.stepGroup-step:hover) :is(.stepGroup-step, .stepHookRow > .row)[class*="table-row-"],
-.stepGroup-hasHooks.show:has(.stepHookRow:hover) :is(.stepGroup-step, .stepHookRow > .row)[class*="table-row-"] {
-    background-color: var(--cluecumber-row-group-hover-bg);
+.stepHookRow .table-row-failed .stepHook-name {
+    color: color-mix(in srgb, var(--failed-color, #fc7180) 70%, var(--pico-color));
+}
+
+.stepHookRow .table-row-skipped .stepHook-name {
+    color: var(--pico-muted-color);
+}
+
+.stepHookRow > .row > :is(.cluecumber-step-full, .scenarioOutputs, .scenarioAttachment) {
+    width: auto;
+    min-width: 0;
+    margin-inline-start: 4rem;
 }
 
 .scenarioSubSection {
@@ -1524,8 +1603,8 @@ table {
 }
 
 .cluecumber-col-feature { width: 18%; }
-.cluecumber-col-started { width: 11%; }
-.cluecumber-col-duration { width: 10%; }
+.cluecumber-col-started { width: 7.5rem; }
+.cluecumber-col-duration { width: 7.5rem; }
 .cluecumber-col-index { width: 4%; }
 .cluecumber-col-status { width: 6%; }
 
@@ -1571,8 +1650,6 @@ table {
 
 .cluecumber-table-sequence .cluecumber-col-index { width: 3%; }
 .cluecumber-table-sequence .cluecumber-col-feature { width: 16%; }
-.cluecumber-table-sequence .cluecumber-col-started { width: 7%; }
-.cluecumber-table-sequence .cluecumber-col-duration { width: 9%; }
 .cluecumber-table-sequence .cluecumber-col-status { width: 4%; }
 
 .cluecumber-table-summary th:first-child,
@@ -1678,77 +1755,113 @@ tr.odd td {
     border-bottom: none;
 }
 
-.cluecumber-card .table tbody tr:nth-child(odd),
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd) {
     background-color: var(--cluecumber-row-stripe-bg);
 }
 
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even {
-    background-color: var(--cluecumber-surface-alt);
-}
-
-.cluecumber-card .table tbody tr:nth-child(odd) td,
-.cluecumber-card .table tbody tr:nth-child(odd) th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even th {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd) :is(td, th) {
     background-color: transparent;
 }
 
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even th {
-    border-bottom: none;
-    padding: 0.75rem 1rem;
-}
-
-.cluecumber-card .table tbody tr:nth-child(even):hover,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(even):hover {
     background-color: var(--cluecumber-row-hover-bg);
 }
 
-.cluecumber-card .table tbody tr:nth-child(even):hover td,
-.cluecumber-card .table tbody tr:nth-child(even):hover th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover th {
-    background-color: transparent;
-}
-
-.cluecumber-card .table tbody tr:nth-child(odd):hover,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd):hover {
     background-color: var(--cluecumber-row-hover-stripe-bg);
 }
 
-.cluecumber-card .table tbody tr:nth-child(odd):hover td,
-.cluecumber-card .table tbody tr:nth-child(odd):hover th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover th {
+.cluecumber-card .table:not(.dataTable) tbody tr:hover :is(td, th) {
     background-color: transparent;
 }
 
+.cluecumber-card .cluecumber-table.dataTable tbody tr {
+    background-color: transparent;
+    transition: background-color 0.12s ease;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr > :is(td, th) {
+    background-color: transparent;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    padding: 0.7rem 1rem;
+    vertical-align: baseline;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr:last-child > :is(td, th) {
+    border-bottom: none;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr:hover {
+    background-color: color-mix(in srgb, var(--pico-color) 4%, transparent);
+}
+
 .cluecumber-card .cluecumber-table.dataTable thead th {
-    padding: 0.65rem 1rem;
-    font-size: var(--cluecumber-font-size-small);
+    padding: 0.55rem 1rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    background-color: var(--cluecumber-card-header-bg);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pico-muted-color);
+    background-color: transparent;
     border-bottom: 1px solid var(--cluecumber-border-color);
     vertical-align: bottom;
+}
+
+.cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc)::before,
+.cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc)::after {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.cluecumber-table.dataTable thead th.sorting:is(:hover, :focus-visible)::before,
+.cluecumber-table.dataTable thead th.sorting:is(:hover, :focus-visible)::after {
+    opacity: 0.35;
+}
+
+.cluecumber-table.dataTable thead th.sorting_asc::before,
+.cluecumber-table.dataTable thead th.sorting_desc::after {
+    opacity: 0.9;
 }
 
 .cluecumber-card .cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc) {
     padding-right: 1.9rem;
 }
 
+.cluecumber-card .cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc) {
+    padding-left: 1.9rem;
+    padding-right: 1rem;
+}
+
+.cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc)::before {
+    left: 0.5em;
+    right: auto;
+}
+
+.cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc)::after {
+    left: 1em;
+    right: auto;
+}
+
 .cluecumber-card .cluecumber-table.dataTable thead th.cluecumber-col-index {
     min-width: 3.25rem;
-    padding-right: 1.75rem;
     text-align: right;
 }
 
 .cluecumber-table.dataTable .firstException {
     margin-top: 0.35rem;
+    background-color: transparent;
+    padding-block: 0.05rem;
+}
+
+.cluecumber-feature-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cluecumber-datetime-date {
+    color: var(--pico-muted-color);
+    font-size: 0.75rem;
 }
 
 /* DataTables — Bootstrap integration emits .row / .col-*; override cluecumber grid */
@@ -2278,14 +2391,6 @@ pre.embedding-content.embedded-txt {
     overflow-y: auto;
 }
 
-.stepGroup-hasHooks .stepGroup-step > .stepHookRow > .row {
-    padding-block: 0.45rem;
-}
-
-.stepGroup-step > .stepHookRow {
-    grid-column: 1 / -1;
-}
-
 .cluecumber-embedded-view-page {
     display: flex;
     flex-direction: column;
@@ -2447,10 +2552,25 @@ pre.embedding-content.embedded-txt {
         margin: 0.35rem 0;
     }
 
-    .cluecumber-step-name,
-    .cluecumber-step-duration,
-    .cluecumber-step-status {
+    .cluecumber-step-name {
         grid-column: span 12;
+    }
+
+    .cluecumber-step-duration {
+        grid-column: span 10;
+        text-align: left;
+    }
+
+    .cluecumber-step-status {
+        grid-column: span 2;
+    }
+
+    .row[class*="table-row-"] {
+        row-gap: 0.25rem;
+    }
+
+    .stepHookRow > .row > :is(.cluecumber-step-full, .scenarioOutputs, .scenarioAttachment) {
+        margin-inline-start: 0;
     }
 
     [data-cluecumber-item="chart"] {
@@ -2460,5 +2580,10 @@ pre.embedding-content.embedded-txt {
     .cluecumber-card .cluecumber-table.dataTable {
         table-layout: auto;
         min-width: 38rem;
+    }
+
+    .cluecumber-feature-cell {
+        white-space: normal;
+        line-height: 1.35;
     }
 }
