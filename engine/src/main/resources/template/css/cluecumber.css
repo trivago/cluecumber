@@ -1992,6 +1992,11 @@ pre.embedding-content.embedded-txt {
     width: 100%;
 }
 
+.embedded-html {
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+}
+
 .embedded-html.is-pending-size:not(.is-sized) {
     visibility: hidden;
     height: 0;

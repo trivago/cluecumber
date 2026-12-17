@@ -569,11 +569,19 @@ limitations under the License.
         });
     }
 
+    function embeddedHtmlIframePadding(iframe) {
+        const styles = getComputedStyle(iframe);
+        const horizontal = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+        const vertical = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
+        return {horizontal: horizontal, vertical: vertical};
+    }
+
     function measureEmbeddedHtmlMarkupHeight(iframe, markup) {
         if (!markup || !markup.trim()) {
             return 0;
         }
-        const probeWidth = embeddedHtmlProbeWidth(iframe);
+        const padding = embeddedHtmlIframePadding(iframe);
+        const probeWidth = embeddedHtmlProbeWidth(iframe) - padding.horizontal;
         if (probeWidth <= 0) {
             return 0;
         }
@@ -675,7 +683,8 @@ limitations under the License.
         if (natural <= 0) {
             return {applied: false, needsRetry: embeddedHtmlProbeWidth(iframe) <= 0};
         }
-        const content = natural + slack;
+        const padding = embeddedHtmlIframePadding(iframe);
+        const content = natural + padding.vertical + slack;
         if (content <= maxPx) {
             return {applied: true, height: content, capped: false, needsRetry: false};
         }
