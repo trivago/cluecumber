@@ -41,6 +41,7 @@ public class StackedBarChartBuilder {
     private String yAxisLabel;
     private float yAxisStepSize = 1f;
     private boolean stacked = true;
+    private boolean horizontal = false;
 
     /**
      * The builder for this chart.
@@ -125,6 +126,18 @@ public class StackedBarChartBuilder {
     }
 
     /**
+     * Set if bars should be drawn horizontally with readable category labels on the vertical axis.
+     * The x axis label then describes the categories and the y axis label the values, as for vertical bars.
+     *
+     * @param horizontal true means horizontal bars.
+     * @return The {@link StackedBarChartBuilder} instance.
+     */
+    public StackedBarChartBuilder setHorizontal(final boolean horizontal) {
+        this.horizontal = horizontal;
+        return this;
+    }
+
+    /**
      * Builds the final chart.
      *
      * @return The {@link Chart} instance.
@@ -149,27 +162,34 @@ public class StackedBarChartBuilder {
         options.setResponsive(true);
         options.setMaintainAspectRatio(false);
         Scales scales = new Scales();
-        Axis xAxis = new Axis();
-        xAxis.setStacked(stacked);
-        Ticks xTicks = new Ticks();
-        xTicks.setDisplay(false);
-        xAxis.setTicks(xTicks);
-        ScaleLabel xTitle = new ScaleLabel();
-        xTitle.setDisplay(true);
-        xTitle.setText(xAxisLabel);
-        xAxis.setTitle(xTitle);
-        scales.setX(xAxis);
+        Axis categoryAxis = new Axis();
+        categoryAxis.setStacked(stacked);
+        Ticks categoryTicks = new Ticks();
+        categoryTicks.setDisplay(horizontal);
+        categoryAxis.setTicks(categoryTicks);
+        ScaleLabel categoryTitle = new ScaleLabel();
+        categoryTitle.setDisplay(true);
+        categoryTitle.setText(xAxisLabel);
+        categoryAxis.setTitle(categoryTitle);
 
-        Axis yAxis = new Axis();
-        yAxis.setStacked(stacked);
-        Ticks yTicks = new Ticks();
-        yTicks.setStepSize(yAxisStepSize);
-        yAxis.setTicks(yTicks);
-        ScaleLabel yTitle = new ScaleLabel();
-        yTitle.setDisplay(true);
-        yTitle.setText(yAxisLabel);
-        yAxis.setTitle(yTitle);
-        scales.setY(yAxis);
+        Axis valueAxis = new Axis();
+        valueAxis.setStacked(stacked);
+        Ticks valueTicks = new Ticks();
+        valueTicks.setStepSize(yAxisStepSize);
+        valueAxis.setTicks(valueTicks);
+        ScaleLabel valueTitle = new ScaleLabel();
+        valueTitle.setDisplay(true);
+        valueTitle.setText(yAxisLabel);
+        valueAxis.setTitle(valueTitle);
+
+        if (horizontal) {
+            options.setIndexAxis("y");
+            scales.setX(valueAxis);
+            scales.setY(categoryAxis);
+        } else {
+            scales.setX(categoryAxis);
+            scales.setY(valueAxis);
+        }
 
         options.setScales(scales);
         chart.setOptions(options);

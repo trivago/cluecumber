@@ -118,6 +118,16 @@ public class AllStepsPageCollection extends ScenarioSummaryPageCollection {
     }
 
     /**
+     * Get the {@link Times} of a specific step, e.g. for sorting by raw nanoseconds.
+     *
+     * @param step The {@link Step}.
+     * @return The {@link Times} instance.
+     */
+    public Times getTimesFromStep(final Step step) {
+        return stepTimes.get(step);
+    }
+
+    /**
      * Calculate the numbers of failures, successes and skips per step.
      *
      * @param reports The {@link Report} list.

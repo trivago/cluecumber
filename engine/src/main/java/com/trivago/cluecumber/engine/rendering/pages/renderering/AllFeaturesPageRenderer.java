@@ -90,8 +90,13 @@ public class AllFeaturesPageRenderer extends PageWithChartRenderer {
         List<Float> skipped = new ArrayList<>();
         Map<String, String> urlLookup = new HashMap<>();
 
+        int totalNumberOfFeatures = allFeaturesPageCollection.getTotalNumberOfFeatures();
+        boolean topItemsChart = isTopItemsChart(allFeaturesPageCollection.getFeatureResultCounts().size());
+        List<Map.Entry<Feature, ResultCount>> chartEntries =
+                selectChartEntries(allFeaturesPageCollection.getFeatureResultCounts());
+
         int maximumNumberOfRuns = 0;
-        for (Map.Entry<Feature, ResultCount> entry : allFeaturesPageCollection.getFeatureResultCounts().entrySet()) {
+        for (Map.Entry<Feature, ResultCount> entry : chartEntries) {
             urlLookup.put(
                     entry.getKey().getName(),
                     Settings.PAGES_DIRECTORY + Settings.FEATURE_SCENARIOS_PAGE_FRAGMENT +
@@ -105,16 +110,17 @@ public class AllFeaturesPageRenderer extends PageWithChartRenderer {
             }
         }
 
-        List<String> keys = allFeaturesPageCollection.getFeatureResultCounts()
-                .keySet()
-                .stream()
-                .map(Feature::getName)
+        List<String> keys = chartEntries.stream()
+                .map(entry -> entry.getKey().getName())
                 .collect(Collectors.toList());
 
         Chart chart =
                 new StackedBarChartBuilder(chartConfiguration)
                         .setLabels(keys)
-                        .setxAxisLabel(allFeaturesPageCollection.getTotalNumberOfFeatures() + " Features")
+                        .setHorizontal(topItemsChart)
+                        .setxAxisLabel(topItemsChart
+                                ? "Top " + chartEntries.size() + " of " + totalNumberOfFeatures + " Features"
+                                : totalNumberOfFeatures + " Features")
                         .setyAxisLabel("Number of Scenarios")
                         .setyAxisStepSize(maximumNumberOfRuns)
                         .addValues(passed, Status.PASSED)

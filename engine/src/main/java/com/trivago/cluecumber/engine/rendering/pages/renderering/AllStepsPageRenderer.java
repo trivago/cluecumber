@@ -89,8 +89,13 @@ public class AllStepsPageRenderer extends PageWithChartRenderer {
         List<Float> skipped = new ArrayList<>();
         Map<String, String> urlLookup = new HashMap<>();
 
+        int totalNumberOfSteps = allStepsPageCollection.getTotalNumberOfSteps();
+        boolean topItemsChart = isTopItemsChart(allStepsPageCollection.getStepResultCounts().size());
+        List<Map.Entry<Step, ResultCount>> chartEntries =
+                selectChartEntries(allStepsPageCollection.getStepResultCounts());
+
         int maximumNumberOfRuns = 0;
-        for (Map.Entry<Step, ResultCount> entry : allStepsPageCollection.getStepResultCounts().entrySet()) {
+        for (Map.Entry<Step, ResultCount> entry : chartEntries) {
             urlLookup.put(
                     entry.getKey().returnNameWithArgumentPlaceholders(),
                     Settings.PAGES_DIRECTORY + Settings.STEP_SCENARIO_PAGE_FRAGMENT +
@@ -104,16 +109,17 @@ public class AllStepsPageRenderer extends PageWithChartRenderer {
             }
         }
 
-        List<String> keys = allStepsPageCollection.getStepResultCounts()
-                .keySet()
-                .stream()
-                .map(Step::returnNameWithArgumentPlaceholders)
+        List<String> keys = chartEntries.stream()
+                .map(entry -> entry.getKey().returnNameWithArgumentPlaceholders())
                 .collect(Collectors.toList());
 
         Chart chart =
                 new StackedBarChartBuilder(chartConfiguration)
                         .setLabels(keys)
-                        .setxAxisLabel(allStepsPageCollection.getTotalNumberOfSteps() + " Steps")
+                        .setHorizontal(topItemsChart)
+                        .setxAxisLabel(topItemsChart
+                                ? "Top " + chartEntries.size() + " of " + totalNumberOfSteps + " Steps"
+                                : totalNumberOfSteps + " Steps")
                         .setyAxisStepSize(maximumNumberOfRuns)
                         .setyAxisLabel("Number of Usages")
                         .addValues(passed, Status.PASSED)

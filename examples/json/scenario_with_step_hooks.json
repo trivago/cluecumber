@@ -16,7 +16,7 @@
         ],
         "line": 5,
         "name": "Scenario with step hooks",
-        "start_timestamp": "2025-05-05T14:41:48.000Z",
+        "start_timestamp": "2025-05-05T14:05:02.606Z",
         "description": "",
         "id": "some-id",
         "after": [
@@ -157,7 +157,7 @@
       }
     ],
     "name": "Cucumber 3",
-    "start_timestamp": "2025-05-05T14:41:48.000Z",
+    "start_timestamp": "2025-05-05T14:05:02.606Z",
     "description": "",
     "id": "some-scenario",
     "keyword": "Feature",

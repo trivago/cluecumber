@@ -45,7 +45,7 @@
                                 <th class="cluecumber-col-feature">Feature</th>
                                 <th class="cluecumber-col-scenario">Scenario</th>
                                 <th class="cluecumber-align-center cluecumber-col-started">Started</th>
-                                <th class="cluecumber-align-center cluecumber-col-duration">Duration</th>
+                                <th class="cluecumber-align-right cluecumber-col-duration">Duration</th>
                                 {% if allRequested %}
                                     <th class="cluecumber-align-center cluecumber-col-status">Status</th>
                                 {% endif %}
@@ -57,7 +57,7 @@
                                 {% for element in report.elements %}
                                     {% set counter = counter + 1 %}
                                     {% if (skippedRequested and element.skipped) or (failedRequested and element.failed) or (passedRequested and element.passed) or allRequested %}
-                                        <tr class="table-row-{{ element.status.statusString }}">
+                                        <tr class="table-row-{{ element.status.basicStatus().statusString }}">
                                             {% if allRequested %}
                                                 <td class="cluecumber-align-right">{{ counter }}</td>
                                             {% endif %}
@@ -118,7 +118,7 @@
                                                 {% endif %}
                                                 {{ element.startDateString }}<br>{{ element.startTimeString }}
                                             </td>
-                                            <td class="cluecumber-align-center cluecumber-text-small cluecumber-duration" data-order="{{ element.totalDuration }}">
+                                            <td class="cluecumber-align-right cluecumber-text-small cluecumber-duration" data-order="{{ element.totalDuration }}">
                                                 <span class="nobr">{{ element.returnTotalDurationString() }}</span>
                                             </td>
                                             {% if allRequested %}

@@ -116,6 +116,11 @@ public class ChartConfiguration {
         /**
          * Pie chart.
          */
-        pie
+        pie,
+
+        /**
+         * Doughnut chart.
+         */
+        doughnut
     }
 }

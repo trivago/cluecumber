@@ -80,7 +80,7 @@ public class AllStepsPageCollectionTest {
     public void getMinimumTimeFromStepTest() {
         allStepsPageCollection = new AllStepsPageCollection(getTestReports(), "");
         Step step = allStepsPageCollection.getSteps().iterator().next();
-        assertEquals(allStepsPageCollection.getMinimumTimeFromStep(step), "0m 00s 000ms");
+        assertEquals(allStepsPageCollection.getMinimumTimeFromStep(step), "0 ms");
     }
 
     @Test
@@ -94,7 +94,7 @@ public class AllStepsPageCollectionTest {
     public void getMaximumTimeFromStepTest() {
         allStepsPageCollection = new AllStepsPageCollection(getTestReports(), "");
         Step step = allStepsPageCollection.getSteps().iterator().next();
-        assertEquals(allStepsPageCollection.getMaximumTimeFromStep(step), "0m 00s 000ms");
+        assertEquals(allStepsPageCollection.getMaximumTimeFromStep(step), "0 ms");
     }
 
     @Test
@@ -108,7 +108,7 @@ public class AllStepsPageCollectionTest {
     public void getAverageTimeFromStepTest() {
         allStepsPageCollection = new AllStepsPageCollection(getTestReports(), "");
         Step step = allStepsPageCollection.getSteps().iterator().next();
-        assertEquals(allStepsPageCollection.getAverageTimeFromStep(step), "0m 00s 000ms");
+        assertEquals(allStepsPageCollection.getAverageTimeFromStep(step), "0 ms");
     }
 
     @Test

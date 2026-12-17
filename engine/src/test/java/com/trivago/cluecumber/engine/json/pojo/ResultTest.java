@@ -26,7 +26,7 @@ public class ResultTest {
     public void durationTest() {
         result.setDuration(1234567890);
         assertEquals(result.getDurationInMilliseconds(), 1234L);
-        assertEquals(result.returnDurationString(), "0m 01s 234ms");
+        assertEquals(result.returnDurationString(), "1.2 s");
     }
 
     @Test

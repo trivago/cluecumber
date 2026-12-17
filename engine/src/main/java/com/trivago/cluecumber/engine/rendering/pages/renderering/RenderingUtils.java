@@ -22,6 +22,7 @@ import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
@@ -50,43 +51,42 @@ public class RenderingUtils {
     }
 
     /**
-     * Convert nanoseconds to a human-readable time string.
+     * Convert nanoseconds to a compact human-readable time string
+     * (e.g. "0 ms", "179 ms", "19.3 s", "2m 13s", "1h 02m 05s", "2d 3h 04m").
      *
      * @param nanoseconds The amount of nanoseconds.
      * @return The human-readable string representation.
      */
     public static String convertNanosecondsToTimeString(final long nanoseconds) {
-        Duration durationMilliseconds = Duration.ofMillis(nanoseconds / MICROSECOND_FACTOR);
-        long minutes = durationMilliseconds.toMinutes();
-        long seconds = durationMilliseconds.minusMinutes(minutes).getSeconds();
-        long milliseconds = durationMilliseconds.minusMinutes(minutes).minusSeconds(seconds).toMillis();
-        return String.format("%dm %02ds %03dms", minutes, seconds, milliseconds);
+        Duration duration = Duration.ofMillis(Math.max(0, nanoseconds) / MICROSECOND_FACTOR);
+        long totalMilliseconds = duration.toMillis();
+        if (totalMilliseconds < 1000) {
+            return totalMilliseconds + " ms";
+        }
+        if (totalMilliseconds < 60_000) {
+            return String.format(Locale.ROOT, "%.1f s", Math.floor(totalMilliseconds / 100.0) / 10.0);
+        }
+        long days = duration.toDays();
+        long hours = duration.toHoursPart();
+        long minutes = duration.toMinutesPart();
+        long seconds = duration.toSecondsPart();
+        if (days > 0) {
+            return String.format(Locale.ROOT, "%dd %dh %02dm", days, hours, minutes);
+        }
+        if (hours > 0) {
+            return String.format(Locale.ROOT, "%dh %02dm %02ds", hours, minutes, seconds);
+        }
+        return String.format(Locale.ROOT, "%dm %02ds", minutes, seconds);
     }
 
     /**
-     * Convert nanoseconds to a human-readable total runtime string, including days and hours when needed.
+     * Convert nanoseconds to a compact human-readable total runtime string.
      *
      * @param nanoseconds The amount of nanoseconds.
      * @return The human-readable string representation.
      */
     public static String convertNanosecondsToTotalTimeString(final long nanoseconds) {
-        Duration duration = Duration.ofMillis(nanoseconds / MICROSECOND_FACTOR);
-        long days = duration.toDays();
-        Duration afterDays = duration.minusDays(days);
-        long hours = afterDays.toHours();
-        Duration afterHours = afterDays.minusHours(hours);
-        long minutes = afterHours.toMinutes();
-        Duration afterMinutes = afterHours.minusMinutes(minutes);
-        long seconds = afterMinutes.getSeconds();
-        long milliseconds = afterMinutes.minusSeconds(seconds).toMillis();
-
-        if (days > 0) {
-            return String.format("%dd %dh %02dm %02ds", days, hours, minutes, seconds);
-        }
-        if (hours > 0) {
-            return String.format("%dh %02dm %02ds %03dms", hours, minutes, seconds, milliseconds);
-        }
-        return String.format("%dm %02ds %03dms", minutes, seconds, milliseconds);
+        return convertNanosecondsToTimeString(nanoseconds);
     }
 
     /**

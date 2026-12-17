@@ -41,18 +41,8 @@ limitations under the License.
         {{ page.cardEnd() }}
 
         {{ page.cardStart("3", "Summary", "", "cluecumber-card-centered") }}
-            <ul class="cluecumber-list">
-                <li class="cluecumber-list-item">
-                    {{ element.totalNumberOfSteps }} {{ common.pluralizeFn("Step", element.totalNumberOfSteps) }}
-                </li>
-                <li class="cluecumber-list-item">
-                    {{ element.totalNumberOfPassedSteps }} passed {{ common.status("passed") }}
-                    <br>
-                    {{ element.totalNumberOfFailedSteps }} failed {{ common.status("failed") }}
-                    <br>
-                    {{ element.totalNumberOfSkippedSteps }} skipped {{ common.status("skipped") }}
-                </li>
-            </ul>
+            {{ common.kpiSummary(element.totalNumberOfSteps ~ " " ~ common.pluralizeFn("Step", element.totalNumberOfSteps),
+                element.totalNumberOfPassedSteps, element.totalNumberOfFailedSteps, element.totalNumberOfSkippedSteps, false) }}
             {% if element.tags is not empty %}
                 <hr>
                 <div class="cluecumber-tags">

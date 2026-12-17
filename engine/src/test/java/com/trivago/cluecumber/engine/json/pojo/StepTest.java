@@ -75,7 +75,7 @@ public class StepTest {
         step.setAfter(afterSteps);
 
         assertEquals(step.getTotalDuration(), 8000000000L);
-        assertEquals(step.returnTotalDurationString(), "0m 08s 000ms");
+        assertEquals(step.returnTotalDurationString(), "8.0 s");
     }
 
     @Test

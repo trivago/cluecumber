@@ -19,7 +19,7 @@ public class TimesTest {
 
     @Test
     public void getMinimumTimeStringTest() {
-        assertEquals(times.getMinimumTimeString(), "0m 00s 100ms");
+        assertEquals(times.getMinimumTimeString(), "100 ms");
     }
 
     @Test
@@ -29,7 +29,7 @@ public class TimesTest {
 
     @Test
     public void getMaximumTimeStringTest() {
-        assertEquals(times.getMaximumTimeString(), "0m 00s 500ms");
+        assertEquals(times.getMaximumTimeString(), "500 ms");
     }
 
     @Test
@@ -39,6 +39,6 @@ public class TimesTest {
 
     @Test
     public void getAverageTimeString() {
-        assertEquals(times.getAverageTimeString(), "0m 00s 333ms");
+        assertEquals(times.getAverageTimeString(), "333 ms");
     }
 }

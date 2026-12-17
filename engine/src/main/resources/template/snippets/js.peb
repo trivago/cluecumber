@@ -277,10 +277,47 @@ limitations under the License.
                 canvas.removeAttribute('style');
             }
 
-            function buildCluecumberChartConfig() {
+            function isCluecumberPieType(type) {
+                return type === "pie" || type === "doughnut";
+            }
+
+            const cluecumberDoughnutCenterText = {
+                id: 'cluecumberDoughnutCenterText',
+                afterDraw: function (chart) {
+                    if (chart.config.type !== 'doughnut') {
+                        return;
+                    }
+                    const values = chart.data.datasets[0].data;
+                    const total = values.reduce(function (sum, value) { return sum + value; }, 0);
+                    if (total <= 0) {
+                        return;
+                    }
+                    const meta = chart.getDatasetMeta(0);
+                    if (!meta.data.length) {
+                        return;
+                    }
+                    const center = meta.data[0];
+                    const rate = Math.floor(values[0] * 1000 / total) / 10;
+                    const styles = getComputedStyle(document.body);
+                    const ctx = chart.ctx;
+                    const size = Math.max(14, center.innerRadius * 0.42);
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = styles.color;
+                    ctx.font = '700 ' + size + 'px ' + styles.fontFamily;
+                    ctx.fillText(rate.toFixed(1) + '%', center.x, center.y - size * 0.2);
+                    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--pico-muted-color') || styles.color;
+                    ctx.font = '500 ' + Math.max(11, size * 0.38) + 'px ' + styles.fontFamily;
+                    ctx.fillText('passed', center.x, center.y + size * 0.6);
+                    ctx.restore();
+                }
+            };
+
+            function buildCluecumberChartConfig(holderWidth) {
                 const chartConfig = JSON.parse(JSON.stringify(cluecumberChartConfig));
                 chartConfig.options = chartConfig.options || {};
-                const isPieChart = chartConfig.type === "pie";
+                const isPieChart = isCluecumberPieType(chartConfig.type);
 
                 chartConfig.options.responsive = true;
                 if (isPieChart) {
@@ -288,6 +325,14 @@ limitations under the License.
                     chartConfig.options.aspectRatio = 1;
                     chartConfig.options.layout = chartConfig.options.layout || {};
                     chartConfig.options.layout.padding = 8;
+                    if (chartConfig.type === 'doughnut') {
+                        chartConfig.options.cutout = '64%';
+                        chartConfig.data.datasets.forEach(function (dataset) {
+                            dataset.borderWidth = 2;
+                            dataset.borderColor = getComputedStyle(document.querySelector('.cluecumber-card') || document.body).backgroundColor;
+                        });
+                        chartConfig.plugins = [cluecumberDoughnutCenterText];
+                    }
                     chartConfig.options.onClick = function (evt, elements) {
                         if (elements.length === 0) return;
                         const label = this.data.labels[elements[0].index];
@@ -339,6 +384,18 @@ limitations under the License.
                         scale.ticks.font = scale.ticks.font || {};
                         scale.ticks.font.size = chartFontSize;
                         scale.ticks.font.family = chartFontFamily;
+                        if (chartConfig.options.indexAxis === 'y' && scaleKey === 'y') {
+                            scale.ticks.autoSkip = false;
+                            scale.ticks.font.size = Math.round(chartFontSize * 0.75);
+                            const maxLabelLength = holderWidth < 600 ? 20 : 50;
+                            scale.ticks.callback = function (value) {
+                                const label = String(this.getLabelForValue(value));
+                                return label.length > maxLabelLength ? label.slice(0, maxLabelLength - 1) + '…' : label;
+                            };
+                            if (holderWidth < 600 && scale.title) {
+                                scale.title.display = false;
+                            }
+                        }
                         if (scale.title) {
                             scale.title.font = scale.title.font || {};
                             scale.title.font.size = chartFontSize;
@@ -382,10 +439,11 @@ limitations under the License.
                         return;
                     }
 
-                    const chartConfig = buildCluecumberChartConfig();
-                    const isPieChart = chartConfig.type === "pie";
+                    const chartConfig = buildCluecumberChartConfig(width);
+                    const isPieChart = isCluecumberPieType(chartConfig.type);
 
                     holder.classList.toggle('chart-pie', isPieChart);
+                    holder.classList.toggle('chart-horizontal', chartConfig.options.indexAxis === 'y');
 
                     destroyCluecumberChart();
                     resetCluecumberChartCanvas(canvas);
