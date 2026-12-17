@@ -40,7 +40,7 @@ public class Step extends ResultMatch {
     private int index = 0;
     private boolean hasSubSections = false;
 
-    private static final Map<String, String> stepMatchToNameWithArgumentPlaceholders = new HashMap<>();
+    private transient String nameWithArgumentPlaceholders;
     private Status status;
 
     /**
@@ -142,7 +142,7 @@ public class Step extends ResultMatch {
      * @return The name.
      */
     public String getName() {
-        return !name.isEmpty() ? name : "[Unnamed]";
+        return name != null && !name.isEmpty() ? name : "[Unnamed]";
     }
 
     /**
@@ -152,6 +152,13 @@ public class Step extends ResultMatch {
      */
     public void setName(final String name) {
         this.name = name;
+        this.nameWithArgumentPlaceholders = null;
+    }
+
+    @Override
+    public void setMatch(final Match match) {
+        super.setMatch(match);
+        this.nameWithArgumentPlaceholders = null;
     }
 
     /**
@@ -181,17 +188,21 @@ public class Step extends ResultMatch {
      * @return The scenario name with empty arguments.
      */
     public String returnNameWithArgumentPlaceholders() {
-        return stepMatchToNameWithArgumentPlaceholders.computeIfAbsent(getMatch().getLocation(), matchName -> {
-            String tmpName = getName();
-            List<Argument> arguments = getArguments();
+        if (nameWithArgumentPlaceholders != null) {
+            return nameWithArgumentPlaceholders;
+        }
+        String tmpName = getName();
+        List<Argument> arguments = getArguments();
+        if (arguments != null && !arguments.isEmpty()) {
             for (int i = arguments.size() - 1; i >= 0; i--) {
                 String argument = arguments.get(i).getVal();
                 if (argument != null) {
                     tmpName = tmpName.replaceFirst(Pattern.quote(argument), Matcher.quoteReplacement("{}"));
                 }
             }
-            return tmpName;
-        });
+        }
+        nameWithArgumentPlaceholders = tmpName;
+        return nameWithArgumentPlaceholders;
     }
 
     /**
@@ -313,17 +324,18 @@ public class Step extends ResultMatch {
         }
         Step step = (Step) o;
 
-        return Objects.equals(getUniqueName(), step.getUniqueName());
+        return Objects.equals(getGlueMethodName(), step.getGlueMethodName())
+                && Objects.equals(returnNameWithArgumentPlaceholders(), step.returnNameWithArgumentPlaceholders());
     }
 
     /**
      * Return the step hash.
      *
-     * @return The hash code based on the step method name.
+     * @return The hash code based on the step method name and placeholder name.
      */
     @Override
     public int hashCode() {
-        return Objects.hash(getUniqueName());
+        return Objects.hash(getGlueMethodName(), returnNameWithArgumentPlaceholders());
     }
 
     /**

@@ -111,6 +111,70 @@ public class AllStepsPageCollectionTest {
         assertEquals(allStepsPageCollection.getAverageTimeFromStep(step), "0m 00s 000ms");
     }
 
+    @Test
+    public void stepsWithoutMatchAreNotCollapsedTest() {
+        Report report = new Report();
+        Element element = new Element();
+
+        Step step1 = new Step();
+        step1.setName("def a = 1");
+        Result result1 = new Result();
+        result1.setStatus(Status.PASSED.getStatusString());
+        step1.setResult(result1);
+
+        Step step2 = new Step();
+        step2.setName("def b = 2");
+        Result result2 = new Result();
+        result2.setStatus(Status.PASSED.getStatusString());
+        step2.setResult(result2);
+
+        Step step3 = new Step();
+        step3.setName("def a = 1");
+        Result result3 = new Result();
+        result3.setStatus(Status.FAILED.getStatusString());
+        step3.setResult(result3);
+
+        element.setSteps(List.of(step1, step2, step3));
+        report.setElements(List.of(element));
+
+        allStepsPageCollection = new AllStepsPageCollection(List.of(report), "");
+        assertEquals(2, allStepsPageCollection.getTotalNumberOfSteps());
+        assertEquals(2, allStepsPageCollection.getStepResultCounts().get(step1).getTotal());
+        assertEquals(1, allStepsPageCollection.getStepResultCounts().get(step2).getTotal());
+    }
+
+    @Test
+    public void stepsWithSameNameAndDifferentLocationsAreNotGroupedTest() {
+        Report report = new Report();
+        Element element = new Element();
+
+        Step step1 = new Step();
+        step1.setName("shared step name");
+        Result result1 = new Result();
+        result1.setStatus(Status.PASSED.getStatusString());
+        step1.setResult(result1);
+        Match match1 = new Match();
+        match1.setLocation("locationA");
+        step1.setMatch(match1);
+
+        Step step2 = new Step();
+        step2.setName("shared step name");
+        Result result2 = new Result();
+        result2.setStatus(Status.FAILED.getStatusString());
+        step2.setResult(result2);
+        Match match2 = new Match();
+        match2.setLocation("locationB");
+        step2.setMatch(match2);
+
+        element.setSteps(List.of(step1, step2));
+        report.setElements(List.of(element));
+
+        allStepsPageCollection = new AllStepsPageCollection(List.of(report), "");
+        assertEquals(2, allStepsPageCollection.getTotalNumberOfSteps());
+        assertEquals(1, allStepsPageCollection.getStepResultCounts().get(step1).getPassed());
+        assertEquals(1, allStepsPageCollection.getStepResultCounts().get(step2).getFailed());
+    }
+
     private List<Report> getTestReports() {
         List<Report> reports = new ArrayList<>();
 
