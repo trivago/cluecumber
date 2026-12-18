@@ -300,7 +300,9 @@ limitations under the License.
                     const rate = Math.floor(values[0] * 1000 / total) / 10;
                     const styles = getComputedStyle(document.body);
                     const ctx = chart.ctx;
-                    const size = Math.max(14, center.innerRadius * 0.42);
+                    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                    const displaySize = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cluecumber-text-lg')) || 1.5) * rootFontSize;
+                    const size = Math.min(displaySize, Math.max(14, center.innerRadius * 0.42));
                     ctx.save();
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
@@ -372,7 +374,8 @@ limitations under the License.
 
                 chartConfig.options.animation = false;
 
-                const chartFontSize = parseFloat(getComputedStyle(document.body).fontSize) || 18;
+                const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                const chartFontSize = Math.round((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cluecumber-text-sm')) || 0.875) * rootFontSize);
                 const chartFontFamily = getComputedStyle(document.body).fontFamily;
                 if (!isPieChart && chartConfig.options.scales) {
                     Object.keys(chartConfig.options.scales).forEach(function (scaleKey) {
@@ -386,7 +389,6 @@ limitations under the License.
                         scale.ticks.font.family = chartFontFamily;
                         if (chartConfig.options.indexAxis === 'y' && scaleKey === 'y') {
                             scale.ticks.autoSkip = false;
-                            scale.ticks.font.size = Math.round(chartFontSize * 0.75);
                             const maxLabelLength = holderWidth < 600 ? 20 : 50;
                             scale.ticks.callback = function (value) {
                                 const label = String(this.getLabelForValue(value));

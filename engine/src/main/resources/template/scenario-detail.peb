@@ -41,8 +41,8 @@ limitations under the License.
         {{ page.cardEnd() }}
 
         {{ page.cardStart("3", "Summary", "", "cluecumber-card-centered") }}
-            {{ common.kpiSummary(element.totalNumberOfSteps ~ " " ~ common.pluralizeFn("Step", element.totalNumberOfSteps),
-                element.totalNumberOfPassedSteps, element.totalNumberOfFailedSteps, element.totalNumberOfSkippedSteps, false) }}
+            {{ common.kpiSummary("", element.totalNumberOfPassedSteps, element.totalNumberOfFailedSteps,
+                element.totalNumberOfSkippedSteps, false, common.pluralizeFn("Step", element.totalNumberOfSteps)) }}
             {% if element.tags is not empty %}
                 <hr>
                 <div class="cluecumber-tags">

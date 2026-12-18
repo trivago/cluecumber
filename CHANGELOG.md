@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 Back to [Readme](README.md).
 
+## [4.7.0](https://github.com/trivago/cluecumber-report-plugin/tree/v4.7.0) - 2026-12-18
+
+### Fixed
+
+* All Steps no longer merges different steps that share the same (or a missing) match location, e.g. in Karate reports
+* Embedded HTML attachments get consistent padding
+
+### Changed
+
+* Visual refresh (custom CSS may need small tweaks)
+    * Summary cards show a headline value, a status ratio bar and linked passed/failed/skipped tiles; scenario pages show the total scenario count next to the doughnut chart
+    * Calmer tables: row dividers instead of stripes, muted uppercase headers, sort arrows on hover, compact start time and duration columns
+    * Test suite and scenario timing card with total duration and start/end tiles
+    * Consistent inline error and skip message blocks, cleaner step hook groups and step durations next to the status
+    * Page header with optional kicker line and a responsive grid for custom parameters that collapses long lists
+    * Restyled buttons with expand/collapse indicators and a unified four-step type scale
+    * Tree view, horizontal top-20 charts and mobile layout improvements
+* Summary cards use the new `data-cluecumber-item="kpi-summary"` hook; the previous `scenario-summary`, `step-summary`, `tag-summary` and `exception-summary` hooks remain available
+* Templates use Pebble's method access allowlist (safe JDK types and Cluecumber classes only)
+* Dependency updates
+    * Pebble `4.2.1`
+    * Maven Artifact `3.10.3`
+    * Maven Model `3.10.3`
+    * Maven Plugin API `3.10.3`
+    * Mockito `5.25.0`
+    * Dagger `2.61`
+    * Maven Surefire plugin `3.7.0`
+    * Maven Flatten plugin `1.10.1`
+
 ## [4.6.0](https://github.com/trivago/cluecumber-report-plugin/tree/v4.6.0) - 2026-11-18
 
 ### Changed

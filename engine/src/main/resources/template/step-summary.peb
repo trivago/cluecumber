@@ -32,9 +32,11 @@ limitations under the License.
             {{ page.graph() }}
         {{ page.cardEnd() }}
         {{ page.cardStart("3", "Step Summary", "", "cluecumber-card-centered") }}
-            {{ common.kpiSummary(totalNumberOfSteps ~ " " ~ common.pluralizeFn("Step", totalNumberOfSteps)
-                ~ " from " ~ totalNumberOfScenarios ~ " " ~ common.pluralizeFn("Scenario", totalNumberOfScenarios),
-                totalNumberOfPassed, totalNumberOfFailed, totalNumberOfSkipped, false) }}
+            <div data-cluecumber-item="step-summary">
+                {{ common.kpiSummary("from " ~ totalNumberOfScenarios ~ " " ~ common.pluralizeFn("Scenario", totalNumberOfScenarios),
+                    totalNumberOfPassed, totalNumberOfFailed, totalNumberOfSkipped, false,
+                    common.pluralizeFn("Step", totalNumberOfSteps), totalNumberOfSteps) }}
+            </div>
         {{ page.cardEnd() }}
     </div>
 

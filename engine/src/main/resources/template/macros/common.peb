@@ -38,28 +38,29 @@ limitations under the License.
     </svg>
 {% endmacro %}
 
-{# Pass rate, stacked ratio bar and per-status tiles. Tiles link to the status anchors when linked is true. #}
-{% macro kpiSummary(caption, passed, failed, skipped, linked) %}
+{# Pass rate (or a count when countLabel is set; countValue defaults to the status total) and per-status counts.
+   Tiles link to the status anchors when linked is true; showPassed = false omits the passed row. #}
+{% macro kpiSummary(caption, passed, failed, skipped, linked, countLabel, countValue, showPassed) %}
     {% set total = passed + failed + skipped %}
     {% set rateTenths = total > 0 ? passed * 1000 / total : 0 %}
     <div class="cluecumber-kpi" data-cluecumber-item="kpi-summary">
         <div class="cluecumber-kpi-rate">
-            <span class="cluecumber-kpi-rate-value">{% if total > 0 %}{{ rateTenths / 10 }}.{{ rateTenths % 10 }}%{% else %}–{% endif %}</span>
-            <span class="cluecumber-kpi-rate-label">passed</span>
+            {% if countLabel is not empty %}
+                <span class="cluecumber-kpi-rate-value">{{ countValue is null ? total : countValue }}</span>
+                <span class="cluecumber-kpi-rate-label">{{ countLabel }}</span>
+            {% else %}
+                <span class="cluecumber-kpi-rate-value">{% if total > 0 %}{{ rateTenths / 10 }}.{{ rateTenths % 10 }}%{% else %}–{% endif %}</span>
+                <span class="cluecumber-kpi-rate-label">passed</span>
+            {% endif %}
         </div>
-        <div class="cluecumber-kpi-caption">{{ caption|raw }}</div>
-        {% if total > 0 %}
-            <div class="cluecumber-kpi-bar" role="img"
-                 aria-label="{{ passed }} passed, {{ failed }} failed, {{ skipped }} skipped">
-                {% if passed > 0 %}<span class="cluecumber-kpi-bar-passed" style="flex-grow: {{ passed }}"></span>{% endif %}
-                {% if failed > 0 %}<span class="cluecumber-kpi-bar-failed" style="flex-grow: {{ failed }}"></span>{% endif %}
-                {% if skipped > 0 %}<span class="cluecumber-kpi-bar-skipped" style="flex-grow: {{ skipped }}"></span>{% endif %}
-            </div>
+        {% if caption is not empty %}
+            <div class="cluecumber-kpi-caption">{{ caption|raw }}</div>
         {% endif %}
         <div class="cluecumber-kpi-tiles">
             {% for entry in [["passed", passed], ["failed", failed], ["skipped", skipped]] %}
                 {% set tileStatus = entry[0] %}
                 {% set tileCount = entry[1] %}
+                {% if tileStatus != "passed" or showPassed is null or showPassed %}
                 {% set tileClass = "cluecumber-kpi-tile cluecumber-kpi-tile-" ~ tileStatus ~ (tileCount == 0 ? " is-zero" : "") %}
                 {% if linked and tileCount > 0 %}
                     <a class="{{ tileClass }}" href="javascript:"
@@ -67,9 +68,10 @@ limitations under the License.
                 {% else %}
                     <div class="{{ tileClass }}">
                 {% endif %}
-                    <span class="cluecumber-kpi-tile-value">{{ tileCount }}</span>
                     <span class="cluecumber-kpi-tile-label">{{ status(tileStatus) }}{{ tileStatus }}</span>
+                    <span class="cluecumber-kpi-tile-value">{{ tileCount }}</span>
                 {% if linked and tileCount > 0 %}</a>{% else %}</div>{% endif %}
+                {% endif %}
             {% endfor %}
         </div>
     </div>

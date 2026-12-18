@@ -90,8 +90,10 @@ limitations under the License.
             {{ page.graph() }}
         {{ page.cardEnd() }}
         {{ page.cardStart("3", "Scenario Summary", "", "cluecumber-card-centered") }}
-            {{ common.kpiSummary(totalNumberOfScenarios ~ " " ~ common.pluralizeFn("Scenario", totalNumberOfScenarios),
-                totalNumberOfPassedScenarios, totalNumberOfFailedScenarios, totalNumberOfSkippedScenarios, not scenarioSequence) }}
+            <div data-cluecumber-item="scenario-summary">
+                {{ common.kpiSummary("", totalNumberOfPassedScenarios, totalNumberOfFailedScenarios, totalNumberOfSkippedScenarios,
+                    not scenarioSequence, common.pluralizeFn("Scenario", totalNumberOfScenarios)) }}
+            </div>
 
             {% if _model.hasMultiRunChildren() %}
                 <hr>
