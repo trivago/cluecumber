@@ -7,8 +7,10 @@
                 <div class="cluecumber-step-name">
                     {% if loop.first %}
                         <span class="stepHookPhase-label">{% if hookPhase == "before" %}Before{% else %}After{% endif %}</span>
+                    {% else %}
+                        <span class="stepHookPhase-label" aria-hidden="true"></span>
                     {% endif %}
-                    <i>{{ hook.glueMethodName }}</i>
+                    <span class="stepHook-name">{{ hook.glueMethodName }}</span>
                 </div>
                 <div class="cluecumber-step-duration cluecumber-text-small">
                     <span class="nobr">{{ hook.result.returnDurationString() }}</span>

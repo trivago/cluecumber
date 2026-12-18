@@ -90,32 +90,10 @@ limitations under the License.
             {{ page.graph() }}
         {{ page.cardEnd() }}
         {{ page.cardStart("3", "Scenario Summary", "", "cluecumber-card-centered") }}
-            <ul class="cluecumber-list">
-                <li class="cluecumber-list-item" data-cluecumber-item="scenario-summary">
-                    {{ totalNumberOfScenarios }} {{ common.pluralizeFn("Scenario", totalNumberOfScenarios) }}
-                </li>
-                <li class="cluecumber-list-item" data-cluecumber-item="scenario-summary">
-                    {% if scenarioSequence %}
-                        {{ totalNumberOfPassedScenarios }} passed {{ common.status("passed") }}
-                        <br>
-                        {{ totalNumberOfFailedScenarios }} failed {{ common.status("failed") }}
-                        <br>
-                        {{ totalNumberOfSkippedScenarios }} skipped {{ common.status("skipped") }}
-                    {% else %}
-                        <a href="javascript:"
-                           onclick="document.location.hash='anchor-passed';">{{ totalNumberOfPassedScenarios }}
-                            passed</a> {{ common.status("passed") }}
-                        <br>
-                        <a href="javascript:"
-                           onclick="document.location.hash='anchor-failed';">{{ totalNumberOfFailedScenarios }}
-                            failed</a> {{ common.status("failed") }}
-                        <br>
-                        <a href="javascript:"
-                           onclick="document.location.hash='anchor-skipped';">{{ totalNumberOfSkippedScenarios }}
-                            skipped</a> {{ common.status("skipped") }}
-                    {% endif %}
-                </li>
-            </ul>
+            <div data-cluecumber-item="scenario-summary">
+                {{ common.kpiSummary("", totalNumberOfPassedScenarios, totalNumberOfFailedScenarios, totalNumberOfSkippedScenarios,
+                    not scenarioSequence, common.pluralizeFn("Scenario", totalNumberOfScenarios)) }}
+            </div>
 
             {% if _model.hasMultiRunChildren() %}
                 <hr>

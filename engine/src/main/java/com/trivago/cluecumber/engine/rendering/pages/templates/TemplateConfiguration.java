@@ -18,6 +18,7 @@ package com.trivago.cluecumber.engine.rendering.pages.templates;
 import com.trivago.cluecumber.engine.constants.Settings;
 import com.trivago.cluecumber.engine.exceptions.CluecumberException;
 import io.pebbletemplates.pebble.PebbleEngine;
+import io.pebbletemplates.pebble.attributes.methodaccess.AllowlistMethodAccessValidator;
 import io.pebbletemplates.pebble.loader.ClasspathLoader;
 import io.pebbletemplates.pebble.template.PebbleTemplate;
 
@@ -52,6 +53,10 @@ public class TemplateConfiguration {
         engine = new PebbleEngine.Builder()
                 .loader(loader)
                 .strictVariables(false)
+                .methodAccessValidator(AllowlistMethodAccessValidator.builder()
+                        .allowDefaults()
+                        .allowPackages("com.trivago.cluecumber")
+                        .build())
                 .build();
     }
 

@@ -38,6 +38,50 @@ limitations under the License.
     </svg>
 {% endmacro %}
 
+{# Pass rate (or a count when countLabel is set; countValue defaults to the status total) and per-status counts.
+   Tiles link to the status anchors when linked is true; showPassed = false omits the passed row. #}
+{% macro kpiSummary(caption, passed, failed, skipped, linked, countLabel, countValue, showPassed) %}
+    {% set total = passed + failed + skipped %}
+    {% set rateTenths = total > 0 ? passed * 1000 / total : 0 %}
+    <div class="cluecumber-kpi" data-cluecumber-item="kpi-summary">
+        <div class="cluecumber-kpi-rate">
+            {% if countLabel is not empty %}
+                <span class="cluecumber-kpi-rate-value">{{ countValue is null ? total : countValue }}</span>
+                <span class="cluecumber-kpi-rate-label">{{ countLabel }}</span>
+            {% else %}
+                <span class="cluecumber-kpi-rate-value">{% if total > 0 %}{{ rateTenths / 10 }}.{{ rateTenths % 10 }}%{% else %}–{% endif %}</span>
+                <span class="cluecumber-kpi-rate-label">passed</span>
+            {% endif %}
+        </div>
+        {% if caption is not empty %}
+            <div class="cluecumber-kpi-caption">{{ caption|raw }}</div>
+        {% endif %}
+        <div class="cluecumber-kpi-tiles">
+            {% for entry in [["passed", passed], ["failed", failed], ["skipped", skipped]] %}
+                {% set tileStatus = entry[0] %}
+                {% set tileCount = entry[1] %}
+                {% if tileStatus != "passed" or showPassed is null or showPassed %}
+                {% set tileClass = "cluecumber-kpi-tile cluecumber-kpi-tile-" ~ tileStatus ~ (tileCount == 0 ? " is-zero" : "") %}
+                {% if linked and tileCount > 0 %}
+                    <a class="{{ tileClass }}" href="javascript:"
+                       onclick="document.location.hash='anchor-{{ tileStatus }}';">
+                {% else %}
+                    <div class="{{ tileClass }}">
+                {% endif %}
+                    <span class="cluecumber-kpi-tile-label">{{ status(tileStatus) }}{{ tileStatus }}</span>
+                    <span class="cluecumber-kpi-tile-value">{{ tileCount }}</span>
+                {% if linked and tileCount > 0 %}</a>{% else %}</div>{% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endmacro %}
+
+{# Count cell for summary tables; zeros are muted, non-zero failed/skipped counts are highlighted. #}
+{% macro countCell(count, status) %}
+    <td class="cluecumber-align-center cluecumber-count {{ status }}Cell{% if count == 0 %} is-zero{% endif %}">{{ count }}</td>
+{% endmacro %}
+
 {% macro pluralizeFn(word, unitCount) %}
     {% if unitCount == 0 or unitCount > 1 %}
         {{ word }}s

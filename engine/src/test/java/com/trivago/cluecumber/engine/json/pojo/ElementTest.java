@@ -258,7 +258,7 @@ public class ElementTest {
         element.setAfter(afterSteps);
 
         assertEquals(10117667785L, element.getTotalDuration());
-        assertEquals("0m 10s 117ms", element.returnTotalDurationString());
+        assertEquals("10.1 s", element.returnTotalDurationString());
     }
 
     @Test

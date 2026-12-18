@@ -14,22 +14,35 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 Expects timingStart, timingEnd (optional), and timingTotal in the including template context.
+Start and end are expected as "date time" strings.
 -#}
-<dl class="cluecumber-timing-info">
-    {% if timingStart is not empty %}
-        <div class="cluecumber-timing-stat">
-            <dt>Start</dt>
-            <dd class="cluecumber-datetime">{{ timingStart }}</dd>
-        </div>
-    {% endif %}
-    {% if timingEnd is not empty %}
-        <div class="cluecumber-timing-stat">
-            <dt>End</dt>
-            <dd class="cluecumber-datetime">{{ timingEnd }}</dd>
-        </div>
-    {% endif %}
-    <div class="cluecumber-timing-stat">
-        <dt>Total</dt>
-        <dd class="cluecumber-duration">{{ timingTotal }}</dd>
+{% macro timingTile(label, dateTime) %}
+    {% set parts = dateTime|split(' ') %}
+    <div class="cluecumber-timing-tile">
+        <dt>{{ label }}</dt>
+        <dd class="cluecumber-datetime">
+            {% if parts|length > 1 %}
+                <span class="cluecumber-timing-date">{{ parts[0] }}</span>
+                <span class="cluecumber-timing-time">{{ parts[1] }}</span>
+            {% else %}
+                <span class="cluecumber-timing-time">{{ dateTime }}</span>
+            {% endif %}
+        </dd>
     </div>
-</dl>
+{% endmacro %}
+<div class="cluecumber-timing">
+    <div class="cluecumber-kpi-rate">
+        <span class="cluecumber-kpi-rate-value cluecumber-duration">{{ timingTotal }}</span>
+        <span class="cluecumber-kpi-rate-label">total</span>
+    </div>
+    {% if timingStart is not empty or timingEnd is not empty %}
+        <dl class="cluecumber-timing-info">
+            {% if timingStart is not empty %}
+                {{ timingTile("Start", timingStart) }}
+            {% endif %}
+            {% if timingEnd is not empty %}
+                {{ timingTile("End", timingEnd) }}
+            {% endif %}
+        </dl>
+    {% endif %}
+</div>

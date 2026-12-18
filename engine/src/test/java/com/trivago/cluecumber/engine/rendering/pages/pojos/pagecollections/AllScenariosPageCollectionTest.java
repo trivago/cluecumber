@@ -85,7 +85,7 @@ public class AllScenariosPageCollectionTest {
         when(report.getTotalDuration()).thenReturn(5000000000L);
         Report[] reports = new Report[]{report};
         allScenariosPageCollection.addReports(reports);
-        assertEquals(allScenariosPageCollection.getTotalDurationString(), "0m 05s 000ms");
+        assertEquals(allScenariosPageCollection.getTotalDurationString(), "5.0 s");
     }
 
     @Test

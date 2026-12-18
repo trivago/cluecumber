@@ -13,28 +13,35 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -#}
+{% set visibleParameterLimit = 12 %}
+{% set parameterCount = customParameters|length %}
 <article class="cluecumber-card customParameters cluecumber-page-intro-parameters" id="custom-parameters" data-cluecumber-item="card">
-        <div class="cluecumber-card-body">
-            <table class="table table-fit">
-                <tbody>
-                {% for customParameter in customParameters %}
-                    <tr>
-                        {% if not customParameter.key.startsWith(' ') %}
-                            <td class="cluecumber-align-left text-nowrap"><strong>{{ customParameter.key }}:</strong></td>
-                            <td class="cluecumber-align-left wrap">
-                                {% if customParameter.url or customParameter.relativeUrl %}
-                                    <a href="{{ customParameter.value }}" style="word-break: break-all;"
-                                       target="_blank">{{ customParameter.value }}</a>
-                                {% else %}
-                                    {{ customParameter.value }}
-                                {% endif %}
-                            </td>
+    <div class="cluecumber-card-body">
+        <dl class="cluecumber-params">
+            {% for customParameter in customParameters %}
+                {% set hasKey = not customParameter.key.startsWith(' ') %}
+                {% set isWide = not hasKey or customParameter.value|length > 60 %}
+                {% set isExtra = parameterCount > visibleParameterLimit and loop.index >= visibleParameterLimit %}
+                <div class="cluecumber-param{% if isWide %} cluecumber-param-wide{% endif %}{% if not hasKey %} cluecumber-param-text{% endif %}{% if isExtra %} cluecumber-param-extra collapse{% endif %}">
+                    {% if hasKey %}
+                        <dt title="{{ customParameter.key }}">{{ customParameter.key }}</dt>
+                    {% endif %}
+                    <dd>
+                        {% if customParameter.url or customParameter.relativeUrl %}
+                            <a href="{{ customParameter.value }}" target="_blank">{{ customParameter.value }}</a>
                         {% else %}
-                            <td class="cluecumber-align-left noKey" colspan="2">{{ customParameter.value }}</td>
+                            {{ customParameter.value }}
                         {% endif %}
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+                    </dd>
+                </div>
+            {% endfor %}
+        </dl>
+        {% if parameterCount > visibleParameterLimit %}
+            <button type="button" class="cluecumber-params-toggle secondary outline cluecumber-exception-action"
+                    data-toggle="collapse" data-target=".cluecumber-param-extra" aria-expanded="false">
+                <span class="cluecumber-params-toggle-more">Show all {{ parameterCount }} parameters</span>
+                <span class="cluecumber-params-toggle-less">Show fewer parameters</span>
+            </button>
+        {% endif %}
     </div>
 </article>

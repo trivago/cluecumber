@@ -32,20 +32,11 @@ limitations under the License.
             {{ page.graph() }}
         {{ page.cardEnd() }}
         {{ page.cardStart("3", "Step Summary", "", "cluecumber-card-centered") }}
-            <ul class="cluecumber-list" data-cluecumber-item="step-summary">
-                <li class="cluecumber-list-item">
-                    {{ totalNumberOfSteps }} {{ common.pluralizeFn("Step", totalNumberOfSteps) }} from
-                    <br>
-                    {{ totalNumberOfScenarios }} {{ common.pluralizeFn("Scenario", totalNumberOfScenarios) }}
-                </li>
-                <li class="cluecumber-list-item">
-                    {{ totalNumberOfPassed }} passed {{ common.status("passed") }}
-                    <br>
-                    {{ totalNumberOfFailed }} failed {{ common.status("failed") }}
-                    <br>
-                    {{ totalNumberOfSkipped }} skipped{{ common.status("skipped") }}
-                </li>
-            </ul>
+            <div data-cluecumber-item="step-summary">
+                {{ common.kpiSummary("from " ~ totalNumberOfScenarios ~ " " ~ common.pluralizeFn("Scenario", totalNumberOfScenarios),
+                    totalNumberOfPassed, totalNumberOfFailed, totalNumberOfSkipped, false,
+                    common.pluralizeFn("Step", totalNumberOfSteps), totalNumberOfSteps) }}
+            </div>
         {{ page.cardEnd() }}
     </div>
 
@@ -60,9 +51,9 @@ limitations under the License.
                     <th class="passedCell">{{ common.status("passed") }}</th>
                     <th class="failedCell">{{ common.status("failed") }}</th>
                     <th class="skippedCell">{{ common.status("skipped") }}</th>
-                    <th>Min Time</th>
-                    <th>Max Time</th>
-                    <th>Ø Time</th>
+                    <th class="cluecumber-align-right">Min Time</th>
+                    <th class="cluecumber-align-right">Max Time</th>
+                    <th class="cluecumber-align-right">Ø Time</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -76,20 +67,24 @@ limitations under the License.
                             </span>
                         </td>
                         <td class="cluecumber-align-center"><strong>{{ stepResultCount.total }}</strong></td>
-                        <td class="cluecumber-align-center passedCell">{{ stepResultCount.passed }}</td>
-                        <td class="cluecumber-align-center failedCell">{{ stepResultCount.failed }}</td>
-                        <td class="cluecumber-align-center skippedCell">{{ stepResultCount.skipped }}</td>
-                        <td class="cluecumber-align-right cluecumber-text-small">
+                        {{ common.countCell(stepResultCount.passed, "passed") }}
+                        {{ common.countCell(stepResultCount.failed, "failed") }}
+                        {{ common.countCell(stepResultCount.skipped, "skipped") }}
+                        {% set stepTimes = _model.getTimesFromStep(step) %}
+                        <td class="cluecumber-align-right cluecumber-text-small cluecumber-duration"
+                            data-order="{{ stepTimes.minimumTimeNanoseconds }}">
                             {% if _model.getMinimumTimeScenarioIndexFromStep(step) > -1 %}
                                 <a href="pages/scenario-detail/scenario_{{ _model.getMinimumTimeScenarioIndexFromStep(step) }}.html">{{ _model.getMinimumTimeFromStep(step) }}</a>
                             {% endif %}
                         </td>
-                        <td class="cluecumber-align-right cluecumber-text-small">
+                        <td class="cluecumber-align-right cluecumber-text-small cluecumber-duration"
+                            data-order="{{ stepTimes.maximumTimeNanoseconds }}">
                             {% if _model.getMaximumTimeScenarioIndexFromStep(step) > -1 %}
                                 <a href="pages/scenario-detail/scenario_{{ _model.getMaximumTimeScenarioIndexFromStep(step) }}.html">{{ _model.getMaximumTimeFromStep(step) }}</a>
                             {% endif %}
                         </td>
-                        <td class="cluecumber-align-right cluecumber-text-small">{{ _model.getAverageTimeFromStep(step) }}</td>
+                        <td class="cluecumber-align-right cluecumber-text-small cluecumber-duration"
+                            data-order="{{ stepTimes.averageTime }}">{{ _model.getAverageTimeFromStep(step) }}</td>
                     </tr>
                 {% endfor %}
                 </tbody>

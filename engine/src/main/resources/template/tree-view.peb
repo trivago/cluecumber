@@ -17,45 +17,74 @@ limitations under the License.
 {% import "macros/page" as page %}
 {% import "macros/common" as common %}
 
-{% macro renderTree(node) %}
+{% macro renderFeature(feature, scenarios) %}
+    {% set tooltipText = feature.uri %}
+    {% if feature.description is not empty %}
+        {% set tooltipText = tooltipText ~ "<br />" ~ common.tooltipMultilineHtml(feature.description) %}
+    {% endif %}
+    {% set passedCount = 0 %}
+    {% set failedCount = 0 %}
+    {% set skippedCount = 0 %}
+    {% if scenarios is not null %}
+        {% for scenario in scenarios %}
+            {% if not scenario.isMultiRunChild() %}
+                {% if scenario.failed %}
+                    {% set failedCount = failedCount + 1 %}
+                {% elseif scenario.skipped %}
+                    {% set skippedCount = skippedCount + 1 %}
+                {% else %}
+                    {% set passedCount = passedCount + 1 %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    <details class="cluecumber-tree-feature" open>
+        <summary>
+            <span data-toggle="tooltip" data-html="true" title="{{ tooltipText|raw }}">
+                <a href="pages/feature-scenarios/feature_{{ feature.index }}.html"><strong>{{ feature.name }}</strong></a>
+            </span>
+            <span class="cluecumber-tree-counts cluecumber-text-small">
+                {% if passedCount > 0 %}<span class="cluecumber-tree-count cluecumber-tree-count-passed">{{ passedCount }} passed</span>{% endif %}
+                {% if failedCount > 0 %}<span class="cluecumber-tree-count cluecumber-tree-count-failed">{{ failedCount }} failed</span>{% endif %}
+                {% if skippedCount > 0 %}<span class="cluecumber-tree-count cluecumber-tree-count-skipped">{{ skippedCount }} skipped</span>{% endif %}
+            </span>
+        </summary>
+        {% if scenarios is not null %}
+            <ul class="cluecumber-tree-scenarios">
+                {% for scenario in scenarios %}
+                    {% if not scenario.isMultiRunChild() %}
+                        {% set dotStatus = scenario.failed ? "failed" : (scenario.skipped ? "skipped" : "passed") %}
+                        <li>
+                            <span class="cluecumber-tree-dot cluecumber-tree-dot-{{ dotStatus }}"
+                                  title="{{ dotStatus }}" role="img" aria-label="{{ dotStatus }}"></span>
+                            <a href="pages/scenario-detail/scenario_{{ scenario.scenarioIndex }}.html">{{ scenario.name }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </details>
+{% endmacro %}
+
+{% macro renderTree(node, depth) %}
     {% if node.children is not empty %}
-        <ol>
+        <ul class="cluecumber-tree-level">
             {% for child in node.children.values() %}
                 <li>
                     {% if child.features is not null %}
                         {% for entry in child.features %}
-                            {% set feature = entry.key %}
-                            {% set scenarios = entry.value %}
-                            {% set tooltipText = feature.uri %}
-                            {% if feature.description is not empty %}
-                                {% set tooltipText = tooltipText ~ "<br />" ~ common.tooltipMultilineHtml(feature.description) %}
-                            {% endif %}
-
-                            <span data-toggle="tooltip" data-html="true" title="{{ tooltipText|raw }}">
-                                <a href="pages/feature-scenarios/feature_{{ feature.index }}.html"><strong>{{ feature.name }}</strong></a>
-                            </span>
-
-                            {% if scenarios is not null %}
-                                <ul>
-                                    {% for scenario in scenarios %}
-                                        {% if ((not scenario.isMultiRunParent() and not scenario.isMultiRunChild()) or scenario.isMultiRunParent()) %}
-                                            <li>
-                                                <a href="pages/scenario-detail/scenario_{{ scenario.scenarioIndex }}.html"
-                                                   style="word-break: break-all">{{ scenario.name }}</a>
-                                            </li>
-                                        {% endif %}
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                            <hr>
+                            {{ renderFeature(entry.key, entry.value) }}
                         {% endfor %}
+                        {{ renderTree(child, depth + 1) }}
                     {% else %}
-                        <em>{{ child.name }}/</em>
+                        <details class="cluecumber-tree-folder" {{ depth < 2 ? "open" : "" }}>
+                            <summary><span class="cluecumber-tree-folder-name">{{ child.name }}/</span></summary>
+                            {{ renderTree(child, depth + 1) }}
+                        </details>
                     {% endif %}
-                    {{ renderTree(child) }}
                 </li>
             {% endfor %}
-        </ol>
+        </ul>
     {% endif %}
 {% endmacro %}
 
@@ -71,8 +100,14 @@ limitations under the License.
 
     <div class="row" id="tree-view">
         {{ page.cardStart("12", numberOfFeatures ~ " " ~ common.pluralizeFn("Feature", numberOfFeatures) ~ " with " ~ numberOfScenarios ~ " " ~ common.pluralizeFn("Scenario", numberOfScenarios), "", "") }}
+            <div class="cluecumber-tree-toolbar">
+                <button type="button" class="secondary outline cluecumber-exception-action"
+                        onclick="document.querySelectorAll('.tree-view details').forEach(function (d) { d.open = true; })">Expand all</button>
+                <button type="button" class="secondary outline cluecumber-exception-action"
+                        onclick="document.querySelectorAll('.tree-view details').forEach(function (d) { d.open = false; })">Collapse all</button>
+            </div>
             <div class="tree-view">
-                {{ renderTree(rootTreeNode) }}
+                {{ renderTree(rootTreeNode, 0) }}
             </div>
         {{ page.cardEnd() }}
     </div>

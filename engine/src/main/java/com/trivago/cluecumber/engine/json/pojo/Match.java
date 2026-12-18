@@ -39,7 +39,7 @@ public class Match {
      * @return The location string.
      */
     public String getLocation() {
-        return location;
+        return location != null ? location : "";
     }
 
     /**

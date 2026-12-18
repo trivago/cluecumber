@@ -32,19 +32,11 @@ limitations under the License.
             {{ page.graph() }}
         {{ page.cardEnd() }}
         {{ page.cardStart("3", "Tag Summary", "", "cluecumber-card-centered") }}
-            <ul class="cluecumber-list" data-cluecumber-item="tag-summary">
-                <li class="cluecumber-list-item">{{ totalNumberOfTags }} {{ common.pluralizeFn("Tag", totalNumberOfTags) }} in
-                    <br>
-                    {{ totalNumberOfScenarios }} Tagged {{ common.pluralizeFn("Scenario", totalNumberOfScenarios) }}
-                </li>
-                <li class="cluecumber-list-item">
-                    {{ totalNumberOfPassed }} passed {{ common.status("passed") }}
-                    <br>
-                    {{ totalNumberOfFailed }} failed {{ common.status("failed") }}
-                    <br>
-                    {{ totalNumberOfSkipped }} skipped {{ common.status("skipped") }}
-                </li>
-            </ul>
+            <div data-cluecumber-item="tag-summary">
+                {{ common.kpiSummary("in " ~ totalNumberOfScenarios ~ " tagged " ~ common.pluralizeFn("Scenario", totalNumberOfScenarios),
+                    totalNumberOfPassed, totalNumberOfFailed, totalNumberOfSkipped, false,
+                    common.pluralizeFn("Tag", totalNumberOfTags), totalNumberOfTags) }}
+            </div>
         {{ page.cardEnd() }}
     </div>
 
@@ -65,9 +57,9 @@ limitations under the License.
                     <tr>
                         <td class="cluecumber-align-left">{{ common.tagLink(entry.key) }}</td>
                         <td class="cluecumber-align-center"><strong>{{ entry.value.total }}</strong></td>
-                        <td class="cluecumber-align-center passedCell">{{ entry.value.passed }}</td>
-                        <td class="cluecumber-align-center failedCell">{{ entry.value.failed }}</td>
-                        <td class="cluecumber-align-center skippedCell">{{ entry.value.skipped }}</td>
+                        {{ common.countCell(entry.value.passed, "passed") }}
+                        {{ common.countCell(entry.value.failed, "failed") }}
+                        {{ common.countCell(entry.value.skipped, "skipped") }}
                     </tr>
                 {% endfor %}
                 </tbody>

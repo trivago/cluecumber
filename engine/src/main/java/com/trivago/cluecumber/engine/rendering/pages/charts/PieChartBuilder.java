@@ -92,7 +92,7 @@ public class PieChartBuilder {
         options.setResponsive(true);
         options.setMaintainAspectRatio(true);
         chart.setOptions(options);
-        chart.setType(ChartConfiguration.Type.pie);
+        chart.setType(ChartConfiguration.Type.doughnut);
         return chart;
     }
 

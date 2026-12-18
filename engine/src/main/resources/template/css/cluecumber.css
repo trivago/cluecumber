@@ -28,15 +28,19 @@ limitations under the License.
     --cluecumber-accent-muted: rgba(6, 40, 77, 0.1);
     --cluecumber-chrome-bg: var(--cluecumber-surface-alt);
     --cluecumber-card-header-bg: var(--cluecumber-surface);
-    --cluecumber-card-title-size: 1.05rem;
+    --cluecumber-text-xs: 0.75rem;
+    --cluecumber-text-sm: 0.875rem;
+    --cluecumber-text-base: 1rem;
+    --cluecumber-text-lg: 1.5rem;
+    --cluecumber-card-title-size: var(--cluecumber-text-base);
     --cluecumber-footer-text: var(--pico-muted-color);
     --cluecumber-link: #06284d;
     --cluecumber-link-dark: #8cb8e8;
     --cluecumber-link-hover: #004a8f;
     --cluecumber-page-bg: var(--cluecumber-surface);
     --cluecumber-header-fg: var(--pico-color);
-    --cluecumber-font-size: 1.125rem;
-    --cluecumber-font-size-small: 0.875rem;
+    --cluecumber-font-size: var(--cluecumber-text-base);
+    --cluecumber-font-size-small: var(--cluecumber-text-sm);
     --cluecumber-font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     --cluecumber-line-height: 1.5;
     --cluecumber-attachment-content-max-height: 24rem;
@@ -46,16 +50,18 @@ limitations under the License.
     --cluecumber-border: 1px solid var(--pico-muted-border-color);
     --cluecumber-action-min-width: 0;
     --cluecumber-action-gap: 0.35rem;
-    --cluecumber-button-padding-y: 0.1rem;
-    --cluecumber-button-padding-x: 0.35rem;
-    --cluecumber-button-surface-bg: color-mix(in srgb, var(--pico-secondary) 12%, var(--pico-background-color));
-    --cluecumber-button-surface-border: color-mix(in srgb, var(--pico-secondary) 32%, var(--pico-muted-border-color));
-    --cluecumber-button-surface-fg: var(--pico-secondary);
-    --cluecumber-button-surface-hover-bg: var(--pico-secondary);
-    --cluecumber-button-surface-hover-fg: var(--pico-secondary-inverse);
-    --cluecumber-button-hover-bg: var(--cluecumber-button-surface-hover-bg);
-    --cluecumber-button-hover-bg-dark: var(--cluecumber-button-surface-hover-bg);
-    --cluecumber-header-button-hover-bg: var(--cluecumber-button-surface-hover-bg);
+    --cluecumber-button-padding-y: 0.2rem;
+    --cluecumber-button-padding-x: 0.6rem;
+    --cluecumber-button-radius: 0.4rem;
+    --cluecumber-button-surface-bg: var(--pico-background-color);
+    --cluecumber-button-surface-border: var(--pico-muted-border-color);
+    --cluecumber-button-surface-fg: color-mix(in srgb, var(--pico-color) 80%, var(--pico-background-color));
+    --cluecumber-button-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+    --cluecumber-button-surface-hover-bg: color-mix(in srgb, var(--pico-primary) 8%, var(--pico-background-color));
+    --cluecumber-button-surface-hover-border: color-mix(in srgb, var(--pico-primary) 40%, var(--pico-muted-border-color));
+    --cluecumber-button-surface-hover-fg: var(--pico-primary);
+    --cluecumber-button-active-bg: color-mix(in srgb, var(--pico-primary) 14%, var(--pico-background-color));
+    --cluecumber-button-focus-ring: 0 0 0 2px color-mix(in srgb, var(--pico-primary) 35%, transparent);
     --cluecumber-block-padding-x: 0.75rem;
     --cluecumber-card-body-padding: 1.25rem;
     --cluecumber-step-row-padding-y: 0.85rem;
@@ -117,9 +123,12 @@ limitations under the License.
     --cluecumber-row-hover-bg: color-mix(in srgb, #fff 10%, var(--cluecumber-surface-alt));
     --cluecumber-row-hover-stripe-bg: color-mix(in srgb, #fff 14%, var(--cluecumber-surface));
     --cluecumber-row-group-hover-bg: color-mix(in srgb, #fff 14%, var(--pico-background-color));
-    --cluecumber-button-surface-bg: color-mix(in srgb, var(--pico-secondary) 24%, var(--pico-background-color));
-    --cluecumber-button-surface-border: color-mix(in srgb, var(--pico-secondary) 45%, var(--pico-muted-border-color));
-    --cluecumber-button-surface-fg: var(--pico-secondary);
+    --cluecumber-button-surface-bg: color-mix(in srgb, #fff 4%, var(--pico-background-color));
+    --cluecumber-button-surface-border: color-mix(in srgb, #fff 14%, var(--pico-muted-border-color));
+    --cluecumber-button-shadow: none;
+    --cluecumber-button-surface-hover-bg: color-mix(in srgb, var(--pico-primary) 16%, var(--pico-background-color));
+    --cluecumber-button-surface-hover-border: color-mix(in srgb, var(--pico-primary) 50%, var(--pico-muted-border-color));
+    --cluecumber-button-active-bg: color-mix(in srgb, var(--pico-primary) 24%, var(--pico-background-color));
 }
 
 /* --- 2. Base layout & theme --- */
@@ -326,8 +335,12 @@ h1, h2, h3, h4, h5 {
     flex-shrink: 0;
     box-sizing: border-box;
     aspect-ratio: 1;
+}
+
+.cluecumber-header .cluecumber-theme-toggle.secondary[type=button]:not(.btn-link):not(:disabled) {
     background: transparent;
-    border-color: var(--pico-muted-border-color);
+    border-color: transparent;
+    box-shadow: none;
     color: var(--cluecumber-header-fg);
 }
 
@@ -345,26 +358,28 @@ h1, h2, h3, h4, h5 {
 .cluecumber-footer {
     box-sizing: border-box;
     width: 100%;
-    margin: 2.5rem 0 0;
-    padding: 1rem 1.25rem;
+    margin: 0;
+    padding: 0.5rem 0 1rem;
     text-align: right;
-    font-size: 0.8rem;
-    line-height: 1.55;
+    font-size: var(--cluecumber-text-xs);
+    line-height: 1.4;
     color: var(--cluecumber-text-muted);
-    border: 1px solid var(--cluecumber-border-color);
-    border-radius: 0.5rem;
-    background-color: var(--cluecumber-chrome-bg);
-    box-shadow: var(--pico-box-shadow);
+    border-top: 1px solid var(--cluecumber-border-color);
 }
 
 .cluecumber-footer a {
     color: var(--cluecumber-text-muted);
+    text-decoration: none;
+}
+
+.cluecumber-footer a:is(:hover, :focus-visible) {
+    text-decoration: underline;
 }
 
 /* --- 4. Page shell --- */
 
 .cluecumber-template {
-    padding: 1.75rem 0 2rem;
+    padding: 1.75rem 0 0.5rem;
     text-align: left;
 }
 
@@ -410,7 +425,7 @@ h1, h2, h3, h4, h5 {
 
 .cluecumber-page-intro-title .cluecumber-page-headlines {
     flex: 1;
-    min-width: min(100%, 16rem);
+    min-width: min(100%, 10rem);
 }
 
 .cluecumber-page-intro-title .cluecumber-logo {
@@ -446,57 +461,109 @@ h1, h2, h3, h4, h5 {
 .cluecumber-page-headlines h1 {
     margin-top: 0;
     margin-bottom: 0;
-    font-size: 1.35rem;
+    font-size: var(--cluecumber-text-lg);
     font-weight: 600;
     letter-spacing: 0.01em;
 }
 
-.cluecumber-page-intro-title:has(.cluecumber-preheadline, .cluecumber-subheadline) {
-    align-items: flex-start;
-}
-
-.cluecumber-page-headlines :is(.cluecumber-preheadline, .cluecumber-subheadline) {
+.cluecumber-page-headlines .cluecumber-subheadline {
     font-size: var(--cluecumber-font-size);
     line-height: var(--cluecumber-line-height);
 }
 
-.cluecumber-preheadline {
-    margin-bottom: 0.25rem;
+.cluecumber-page-headlines .cluecumber-preheadline {
+    margin: 0 0 0.2rem;
+    font-size: var(--cluecumber-text-xs);
     font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--pico-muted-color);
+}
+
+.cluecumber-preheadline a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cluecumber-preheadline a:is(:hover, :focus-visible) {
+    color: var(--cluecumber-link);
+    text-decoration: underline;
+}
+
+[data-theme="dark"] .cluecumber-preheadline a:is(:hover, :focus-visible) {
+    color: var(--cluecumber-link-dark);
 }
 
 .cluecumber-subheadline {
     margin-top: 0.25rem;
     margin-bottom: 0;
-    color: var(--cluecumber-text-muted);
     color: var(--pico-muted-color);
 }
 
 .cluecumber-logo {
-    flex-shrink: 0;
-    align-self: flex-start;
-    max-width: 300px;
-    max-height: 100px;
+    flex-shrink: 1;
+    align-self: center;
+    max-width: min(220px, 40%);
+    max-height: 56px;
+    object-fit: contain;
     width: auto;
     height: auto;
 }
 
 .customParameters .cluecumber-card-body {
-    padding: 0.5rem 0.75rem 0.75rem;
+    padding: 0.85rem var(--cluecumber-card-body-padding);
 }
 
-.customParameters .cluecumber-card-body :is(td, th) {
-    padding: 0.65rem 1rem;
-    border: none;
+.cluecumber-params {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.6rem 1.5rem;
+    margin: 0;
 }
 
-.customParameters table.table-fit tbody tr {
-    border-radius: 0.35rem;
+.cluecumber-param {
+    min-width: 0;
 }
 
-.customParameters > header {
-    background: var(--pico-secondary-background);
-    color: var(--pico-color);
+.cluecumber-param-wide {
+    grid-column: 1 / -1;
+}
+
+.cluecumber-param.collapse:not(.show) {
+    display: none;
+}
+
+.cluecumber-param dt {
+    margin: 0 0 0.1rem;
+    overflow: hidden;
+    font-size: var(--cluecumber-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--pico-muted-color);
+}
+
+.cluecumber-param dd {
+    margin: 0;
+    font-size: var(--cluecumber-font-size-small);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.cluecumber-param-text dd {
+    color: var(--pico-muted-color);
+}
+
+.cluecumber-params-toggle {
+    margin-top: 0.75rem;
+}
+
+.cluecumber-params-toggle[aria-expanded="true"] .cluecumber-params-toggle-more,
+.cluecumber-params-toggle:not([aria-expanded="true"]) .cluecumber-params-toggle-less {
+    display: none;
 }
 
 /* --- 5. Grid --- */
@@ -651,7 +718,7 @@ h1, h2, h3, h4, h5 {
     text-align: center;
 }
 
-.cluecumber-card.cluecumber-card-centered :is(.cluecumber-list, .cluecumber-tags, .cluecumber-view-toolbar) {
+.cluecumber-card.cluecumber-card-centered :is(.cluecumber-list, .cluecumber-tags, .cluecumber-view-toolbar, :has(> .cluecumber-kpi)) {
     flex: 0 0 auto;
     width: 100%;
 }
@@ -665,10 +732,10 @@ h1, h2, h3, h4, h5 {
 }
 
 .cluecumber-card.cluecumber-card-centered .cluecumber-card-body > button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 75%;
+    display: block;
+    width: auto;
+    min-width: 75%;
+    max-width: 100%;
     margin: 0.5rem auto;
     text-align: center;
 }
@@ -704,28 +771,154 @@ h1, h2, h3, h4, h5 {
     min-height: unset;
     text-align: center;
     margin: 0;
-    padding: 0.35rem 0.75rem;
+    padding: 0.45rem 0.9rem;
 }
 
 .cluecumber-card.cluecumber-card-centered .alert ol {
     padding-inline-start: 0;
 }
 
-.cluecumber-timing-info {
-    margin: 0;
-    display: grid;
+.cluecumber-timing {
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
+    width: 100%;
 }
 
-.cluecumber-timing-stat dt {
+.cluecumber-timing .cluecumber-kpi-rate-value {
+    min-width: 0;
+}
+
+.cluecumber-timing-info {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 16rem);
+    margin: 0 auto;
+}
+
+.cluecumber-timing-tile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.3rem 0.25rem;
+}
+
+.cluecumber-timing-tile + .cluecumber-timing-tile {
+    border-top: 1px solid var(--cluecumber-border-color);
+}
+
+.cluecumber-timing-tile dt {
     margin: 0;
-    font-size: var(--cluecumber-font-size-small);
+    font-size: var(--cluecumber-text-sm);
+    color: var(--pico-muted-color);
+    text-align: left;
+}
+
+.cluecumber-timing-tile dd {
+    display: contents;
+}
+
+.cluecumber-timing-date {
+    font-size: var(--cluecumber-text-xs);
+    color: var(--pico-muted-color);
+    text-align: right;
+}
+
+.cluecumber-timing-time {
+    grid-column: 3;
+    font-size: var(--cluecumber-text-base);
     font-weight: 600;
+    line-height: 1.2;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cluecumber-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.cluecumber-kpi-rate {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.cluecumber-kpi-rate-value {
+    font-size: var(--cluecumber-text-lg);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.cluecumber-kpi-rate-label,
+.cluecumber-kpi-caption {
+    color: var(--pico-muted-color);
+    font-size: var(--cluecumber-font-size-small);
+}
+
+.cluecumber-kpi-tiles {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 13rem);
+    margin: 0 auto;
+}
+
+.cluecumber-kpi-tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.3rem 0.25rem;
+    color: var(--pico-color);
+    text-decoration: none;
+}
+
+.cluecumber-kpi-tile + .cluecumber-kpi-tile {
+    border-top: 1px solid var(--cluecumber-border-color);
+}
+
+.cluecumber-kpi-tile.is-zero {
     color: var(--pico-muted-color);
 }
 
-.cluecumber-timing-stat dd {
-    margin: 0.15rem 0 0;
+:is([data-theme], main) a.cluecumber-kpi-tile {
+    color: var(--pico-color);
+}
+
+:is([data-theme], main) a.cluecumber-kpi-tile:is(:hover, :focus-visible) {
+    color: var(--pico-color);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--pico-color) 4%, transparent);
+}
+
+a.cluecumber-kpi-tile:is(:hover, :focus-visible) .cluecumber-kpi-tile-value {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.cluecumber-kpi-tile-value {
+    font-size: var(--cluecumber-text-base);
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.cluecumber-kpi-tile-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--cluecumber-text-sm);
+    color: var(--pico-muted-color);
+    white-space: nowrap;
+}
+
+.cluecumber-kpi-tile.is-zero .cluecumber-status-icon {
+    opacity: 0.45;
 }
 
 .cluecumber-tags {
@@ -850,7 +1043,7 @@ h1, h2, h3, h4, h5 {
 .dataTables_paginate .paginate_button:hover:not(.disabled):not(.current),
 .dataTables_paginate .page-link:hover:not(.active) {
     background-color: var(--cluecumber-button-surface-hover-bg);
-    border-color: var(--cluecumber-button-surface-hover-bg);
+    border-color: var(--cluecumber-button-surface-hover-border);
     color: var(--cluecumber-button-surface-hover-fg);
 }
 
@@ -873,20 +1066,32 @@ h1, h2, h3, h4, h5 {
     padding: var(--cluecumber-step-row-padding-y) var(--cluecumber-card-body-padding);
 }
 
-.row.table-row-passed {
+.row[class*="table-row-"].table-row-passed {
     border-left-color: var(--passed-color, transparent);
 }
 
-.row.table-row-failed {
+.row[class*="table-row-"].table-row-failed {
     border-left-color: var(--failed-color, transparent);
 }
 
-.row.table-row-skipped {
+.row[class*="table-row-"].table-row-skipped {
     border-left-color: var(--skipped-color, transparent);
+}
+
+.cluecumber-card .row[class*="table-row-"].table-row-failed {
+    background-color: color-mix(in srgb, var(--failed-color, #fc7180) 7%, var(--cluecumber-surface-alt));
+}
+
+.cluecumber-card .row[class*="table-row-"].table-row-skipped {
+    background-color: color-mix(in srgb, var(--skipped-color, #f7c42b) 9%, var(--cluecumber-surface-alt));
 }
 
 .cluecumber-step-duration {
     grid-column: span 2;
+    align-self: center;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--pico-muted-color);
     font-variant-numeric: tabular-nums;
 }
 
@@ -927,7 +1132,7 @@ h1, h2, h3, h4, h5 {
     min-width: var(--cluecumber-action-min-width);
 }
 
-.cluecumber-step-status { grid-column: span 1; }
+.cluecumber-step-status { grid-column: span 1; align-self: center; }
 .cluecumber-step-full { grid-column: span 12; }
 
 .cluecumber-list-item > .row > :is(.row, .scenarioDocstring, .cluecumber-step-full, .firstExceptionContainer),
@@ -953,29 +1158,63 @@ h1, h2, h3, h4, h5 {
     border-bottom: none;
 }
 
-.stepHookRow .cluecumber-step-name {
-    padding-inline-start: var(--cluecumber-step-hook-indent);
-}
-
 .row[class*="table-row-"].cluecumber-row--stripe {
     background-color: var(--cluecumber-row-stripe-bg);
 }
 
+.stepGroup-step > .stepHookRow {
+    grid-column: 1 / -1;
+    margin-inline-start: var(--cluecumber-step-hook-indent);
+    border-left: 1px solid var(--pico-muted-border-color);
+}
+
+.stepGroup-step > .stepHookRow:first-of-type {
+    margin-top: 0.4rem;
+}
+
+.cluecumber-card .stepGroup-step > .stepHookRow > .row[class*="table-row-"] {
+    padding: 0.3rem 0 0.3rem 0.75rem;
+    border: none;
+    background-color: transparent;
+}
+
+.cluecumber-card .stepGroup-step > .stepHookRow > .row[class*="table-row-"]:hover {
+    background-color: color-mix(in srgb, var(--pico-color) 4%, transparent);
+}
+
+.stepHookRow .cluecumber-step-name {
+    font-size: var(--cluecumber-text-sm);
+}
+
 .stepHookPhase-label {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 3.5rem;
     color: var(--pico-muted-color);
-    font-weight: normal;
-    margin-inline-end: 0.5rem;
+    font-size: var(--cluecumber-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
-.stepHookPhase-label::after {
-    content: "·";
-    margin-inline-start: 0.5rem;
-    color: var(--pico-muted-border-color);
+.stepHook-name {
+    min-width: 0;
+    font-style: italic;
+    overflow-wrap: anywhere;
 }
 
-.stepGroup-hasHooks.show:has(.stepGroup-step:hover) :is(.stepGroup-step, .stepHookRow > .row)[class*="table-row-"],
-.stepGroup-hasHooks.show:has(.stepHookRow:hover) :is(.stepGroup-step, .stepHookRow > .row)[class*="table-row-"] {
-    background-color: var(--cluecumber-row-group-hover-bg);
+.stepHookRow .table-row-failed .stepHook-name {
+    color: color-mix(in srgb, var(--failed-color, #fc7180) 70%, var(--pico-color));
+}
+
+.stepHookRow .table-row-skipped .stepHook-name {
+    color: var(--pico-muted-color);
+}
+
+.stepHookRow > .row > :is(.cluecumber-step-full, .scenarioOutputs, .scenarioAttachment) {
+    width: auto;
+    min-width: 0;
+    margin-inline-start: 4rem;
 }
 
 .scenarioSubSection {
@@ -1254,13 +1493,13 @@ h1, h2, h3, h4, h5 {
 }
 
 .firstException {
-    color: var(--failed-color, #fc7180);
+    color: color-mix(in srgb, var(--failed-color, #fc7180) 55%, var(--pico-color));
     word-break: break-word;
     border: none;
-    border-left: 3px solid var(--failed-color, #fc7180);
+    border-left: 2px solid var(--failed-color, #fc7180);
     border-radius: 0.35rem;
-    background-color: color-mix(in srgb, var(--failed-color, #fc7180) 10%, transparent);
-    padding: 0.35rem 0.5rem 0.35rem 0.65rem;
+    background-color: color-mix(in srgb, var(--failed-color, #fc7180) 5%, transparent);
+    padding: 0.25rem 0.5rem 0.25rem 0.65rem;
     margin-top: 0.5rem;
     box-sizing: border-box;
 }
@@ -1275,8 +1514,13 @@ h1, h2, h3, h4, h5 {
 }
 
 .table-row-skipped .firstException {
-    color: var(--pico-color);
+    color: var(--pico-muted-color);
     border-left-color: var(--skipped-color, #f7c42b);
+    background-color: color-mix(in srgb, var(--skipped-color, #f7c42b) 8%, transparent);
+}
+
+[data-theme="dark"] .table-row-skipped .firstException {
+    color: var(--pico-color);
     background-color: color-mix(in srgb, var(--skipped-color, #f7c42b) 16%, var(--pico-background-color));
 }
 
@@ -1306,7 +1550,7 @@ h1, h2, h3, h4, h5 {
     margin: 0;
     padding: var(--cluecumber-button-padding-y) var(--cluecumber-button-padding-x);
     box-sizing: border-box;
-    font-size: inherit;
+    font-size: var(--cluecumber-font-size-small);
     line-height: inherit;
     text-align: center;
     white-space: nowrap;
@@ -1366,16 +1610,18 @@ h1, h2, h3, h4, h5 {
     padding: 0;
     border: none;
     background: transparent;
-    font-size: var(--cluecumber-font-size-small);
-    line-height: var(--cluecumber-line-height);
+    font-size: var(--cluecumber-text-sm);
+    line-height: 1.4;
 }
 
 .firstException.exc-summary .exception-pre {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
     white-space: normal;
+    max-height: calc(2 * 1.4em);
 }
 
 /* --- 9. Collapse --- */
@@ -1409,8 +1655,8 @@ table {
 }
 
 .cluecumber-col-feature { width: 18%; }
-.cluecumber-col-started { width: 11%; }
-.cluecumber-col-duration { width: 10%; }
+.cluecumber-col-started { width: 7.5rem; }
+.cluecumber-col-duration { width: 7.5rem; }
 .cluecumber-col-index { width: 4%; }
 .cluecumber-col-status { width: 6%; }
 
@@ -1456,8 +1702,6 @@ table {
 
 .cluecumber-table-sequence .cluecumber-col-index { width: 3%; }
 .cluecumber-table-sequence .cluecumber-col-feature { width: 16%; }
-.cluecumber-table-sequence .cluecumber-col-started { width: 7%; }
-.cluecumber-table-sequence .cluecumber-col-duration { width: 9%; }
 .cluecumber-table-sequence .cluecumber-col-status { width: 4%; }
 
 .cluecumber-table-summary th:first-child,
@@ -1477,6 +1721,32 @@ table {
 .cluecumber-table-summary .skippedCell {
     width: 6%;
     white-space: nowrap;
+}
+
+.cluecumber-count {
+    font-variant-numeric: tabular-nums;
+}
+
+.cluecumber-count.is-zero {
+    color: color-mix(in srgb, var(--pico-muted-color) 55%, transparent);
+}
+
+.cluecumber-count.failedCell:not(.is-zero) {
+    color: var(--failed-color, #fc7180);
+    font-weight: 700;
+}
+
+.cluecumber-count.skippedCell:not(.is-zero) {
+    color: color-mix(in srgb, var(--skipped-color, #f7c42b) 75%, var(--pico-color));
+    font-weight: 600;
+}
+
+.cluecumber-table-summary thead :is(.passedCell, .failedCell, .skippedCell) {
+    text-align: center;
+}
+
+.cluecumber-table-summary thead :is(.passedCell, .failedCell, .skippedCell) .cluecumber-status-icon {
+    margin-right: 0;
 }
 
 .cluecumber-table-summary-steps th:first-child,
@@ -1512,98 +1782,118 @@ table {
     white-space: nowrap;
 }
 
-table.table-fit {
-    width: 100%;
-    margin-bottom: 0;
-}
-
-table.table-fit td:nth-child(1) {
-    width: auto;
-    white-space: nowrap;
-}
-
-table.table-fit td:nth-child(2) {
-    width: 100%;
-    word-break: break-all;
-}
-
 tr.even td,
 tr.odd td {
     border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
-.customParameters table.table-fit tr.even td,
-.customParameters table.table-fit tr.odd td {
-    border-bottom: none;
-}
-
-.cluecumber-card .table tbody tr:nth-child(odd),
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd) {
     background-color: var(--cluecumber-row-stripe-bg);
 }
 
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even {
-    background-color: var(--cluecumber-surface-alt);
-}
-
-.cluecumber-card .table tbody tr:nth-child(odd) td,
-.cluecumber-card .table tbody tr:nth-child(odd) th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even th {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd) :is(td, th) {
     background-color: transparent;
 }
 
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even th {
-    border-bottom: none;
-    padding: 0.75rem 1rem;
-}
-
-.cluecumber-card .table tbody tr:nth-child(even):hover,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(even):hover {
     background-color: var(--cluecumber-row-hover-bg);
 }
 
-.cluecumber-card .table tbody tr:nth-child(even):hover td,
-.cluecumber-card .table tbody tr:nth-child(even):hover th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.even:hover th {
-    background-color: transparent;
-}
-
-.cluecumber-card .table tbody tr:nth-child(odd):hover,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover {
+.cluecumber-card .table:not(.dataTable) tbody tr:nth-child(odd):hover {
     background-color: var(--cluecumber-row-hover-stripe-bg);
 }
 
-.cluecumber-card .table tbody tr:nth-child(odd):hover td,
-.cluecumber-card .table tbody tr:nth-child(odd):hover th,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover td,
-.cluecumber-card .cluecumber-table.dataTable tbody tr.odd:hover th {
+.cluecumber-card .table:not(.dataTable) tbody tr:hover :is(td, th) {
     background-color: transparent;
 }
 
+.cluecumber-card .cluecumber-table.dataTable tbody tr {
+    background-color: transparent;
+    transition: background-color 0.12s ease;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr > :is(td, th) {
+    background-color: transparent;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+    padding: 0.7rem 1rem;
+    vertical-align: baseline;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr:last-child > :is(td, th) {
+    border-bottom: none;
+}
+
+.cluecumber-card .cluecumber-table.dataTable tbody tr:hover {
+    background-color: color-mix(in srgb, var(--pico-color) 4%, transparent);
+}
+
 .cluecumber-card .cluecumber-table.dataTable thead th {
-    padding: 0.65rem 1rem;
-    font-size: var(--cluecumber-font-size-small);
+    padding: 0.55rem 1rem;
+    font-size: var(--cluecumber-text-xs);
     font-weight: 600;
-    background-color: var(--cluecumber-card-header-bg);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--pico-muted-color);
+    background-color: transparent;
     border-bottom: 1px solid var(--cluecumber-border-color);
     vertical-align: bottom;
 }
 
+.cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc)::before,
+.cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc)::after {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.cluecumber-table.dataTable thead th.sorting:is(:hover, :focus-visible)::before,
+.cluecumber-table.dataTable thead th.sorting:is(:hover, :focus-visible)::after {
+    opacity: 0.35;
+}
+
+.cluecumber-table.dataTable thead th.sorting_asc::before,
+.cluecumber-table.dataTable thead th.sorting_desc::after {
+    opacity: 0.9;
+}
+
+.cluecumber-card .cluecumber-table.dataTable thead th:is(.sorting, .sorting_asc, .sorting_desc) {
+    padding-right: 1.9rem;
+}
+
+.cluecumber-card .cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc) {
+    padding-left: 1.9rem;
+    padding-right: 1rem;
+}
+
+.cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc)::before {
+    left: 0.5em;
+    right: auto;
+}
+
+.cluecumber-table.dataTable thead th.cluecumber-align-right:is(.sorting, .sorting_asc, .sorting_desc)::after {
+    left: 1em;
+    right: auto;
+}
+
 .cluecumber-card .cluecumber-table.dataTable thead th.cluecumber-col-index {
     min-width: 3.25rem;
-    padding-right: 1.75rem;
     text-align: right;
 }
 
 .cluecumber-table.dataTable .firstException {
     margin-top: 0.35rem;
+    background-color: transparent;
+    padding-block: 0.05rem;
+}
+
+.cluecumber-feature-cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cluecumber-datetime-date {
+    color: var(--pico-muted-color);
+    font-size: var(--cluecumber-text-xs);
 }
 
 /* DataTables — Bootstrap integration emits .row / .col-*; override cluecumber grid */
@@ -1656,6 +1946,11 @@ tr.odd td {
 .dataTables_length,
 .dataTables_filter {
     margin-bottom: 0;
+}
+
+:is(.dataTables_length, .dataTables_filter, .dataTables_info, .dataTables_paginate),
+:is(.dataTables_length, .dataTables_filter) :is(select, input) {
+    font-size: var(--cluecumber-text-sm);
 }
 
 .dataTables_length label,
@@ -1730,14 +2025,15 @@ tr.odd td {
 .dataTables_paginate .page-link {
     display: inline-block;
     margin: 0;
-    padding: 0.35rem 0.65rem;
+    padding: 0.35rem 0.7rem;
     border: 1px solid var(--cluecumber-button-surface-border);
-    border-radius: var(--pico-border-radius);
+    border-radius: var(--cluecumber-button-radius);
     background: var(--cluecumber-button-surface-bg);
     color: var(--cluecumber-button-surface-fg);
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: none;
+    box-shadow: var(--cluecumber-button-shadow);
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -1778,6 +2074,10 @@ tr.odd td {
     margin-inline: auto;
 }
 
+[data-cluecumber-item="chart"].chart-horizontal {
+    height: 30rem;
+}
+
 .cluecumber-template :is(button, [role=button], [type=button], [type=reset], [type=submit]):not(.cluecumber-outline-control):not(.cluecumber-collapsible-copy-action):not(.cluecumber-exception-action) {
     width: auto;
     margin-bottom: 0;
@@ -1797,7 +2097,7 @@ tr.odd td {
     white-space: inherit;
     font-size: var(--cluecumber-font-size);
     line-height: var(--cluecumber-line-height);
-    padding: 0.35rem 0.75rem;
+    padding: 0.45rem 0.9rem;
     min-height: 0;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -1805,16 +2105,48 @@ tr.odd td {
 :is(.cluecumber-template, .cluecumber-header) :is(button, [role=button], [type=button], [type=reset], [type=submit]).secondary:not(.btn-link):not(:disabled) {
     background-color: var(--cluecumber-button-surface-bg);
     border-color: var(--cluecumber-button-surface-border);
+    border-radius: var(--cluecumber-button-radius);
     color: var(--cluecumber-button-surface-fg);
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    font-weight: 500;
+    box-shadow: var(--cluecumber-button-shadow);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
 }
 
-.cluecumber-template :is(button, [role=button], [type=button], [type=reset], [type=submit]).secondary:not(.btn-link):not(:disabled):is(:hover, :focus-visible),
-.cluecumber-header :is(button, [role=button], [type=button]).secondary:not(.btn-link):not(:disabled):is(:hover, :focus-visible) {
-    box-shadow: none;
+.cluecumber-template :is(button, [role=button], [type=button], [type=reset], [type=submit]).secondary:not(.btn-link):not(:disabled):is(:hover, [aria-expanded="true"]),
+.cluecumber-header :is(button, [role=button], [type=button]).secondary:not(.btn-link):not(:disabled):hover {
     background-color: var(--cluecumber-button-surface-hover-bg);
-    border-color: var(--cluecumber-button-surface-hover-bg);
+    border-color: var(--cluecumber-button-surface-hover-border);
     color: var(--cluecumber-button-surface-hover-fg);
+}
+
+:is(.cluecumber-template, .cluecumber-header) :is(button, [role=button], [type=button], [type=reset], [type=submit]).secondary:not(.btn-link):not(:disabled):focus-visible {
+    outline: none;
+    border-color: var(--cluecumber-button-surface-hover-border);
+    box-shadow: var(--cluecumber-button-focus-ring);
+}
+
+:is(.cluecumber-template, .cluecumber-header) :is(button, [role=button], [type=button], [type=reset], [type=submit]).secondary:not(.btn-link):not(:disabled):active {
+    background-color: var(--cluecumber-button-active-bg);
+    transform: translateY(1px);
+}
+
+.cluecumber-template button.secondary[data-toggle="collapse"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-left: 0.45em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    vertical-align: 0.2em;
+    transform: rotate(45deg);
+    opacity: 0.7;
+    transition: transform 0.15s ease;
+}
+
+.cluecumber-template button.secondary[data-toggle="collapse"][aria-expanded="true"]::after {
+    vertical-align: 0.02em;
+    transform: rotate(-135deg);
 }
 
 .btn-link,
@@ -1844,36 +2176,147 @@ i {
     border: 1px solid var(--pico-muted-border-color);
     border-radius: var(--pico-border-radius);
     box-shadow: var(--pico-card-box-shadow);
-    font-size: 0.85rem;
+    font-size: var(--cluecumber-text-sm);
     line-height: 1.4;
     pointer-events: none;
     white-space: normal;
 }
 
-.tree-view ol,
+.cluecumber-tree-toolbar {
+    display: flex;
+    gap: var(--cluecumber-action-gap);
+    margin-bottom: 0.75rem;
+}
+
 .tree-view ul {
     margin: 0;
-    padding-inline-start: 2.5rem;
+    padding: 0;
+    list-style: none;
 }
 
-#tree-view li,
 .tree-view li {
-    list-style-type: disclosure-open;
+    list-style: none;
+    margin: 0;
     text-align: left;
-    margin-bottom: 0.4rem;
 }
 
-.tree-view ul > li {
-    list-style-type: square;
+.tree-view .cluecumber-tree-level .cluecumber-tree-level {
+    margin-inline-start: 0.6rem;
+    padding-inline-start: 0.9rem;
+    border-left: 1px solid var(--pico-muted-border-color);
 }
 
-.tree-view hr {
-    margin: 0.75rem 0;
-    border: 0;
-    border-top: 1px solid var(--pico-muted-border-color);
+.tree-view details {
+    margin: 0;
+    padding: 0;
+    border: none;
 }
 
-.tree-view a {
+.tree-view details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.35rem;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+}
+
+.tree-view details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.tree-view details > summary::after {
+    display: none;
+}
+
+.tree-view details > summary::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-end: 0.1rem;
+    border-right: 2px solid var(--pico-muted-color);
+    border-bottom: 2px solid var(--pico-muted-color);
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+
+.tree-view details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.tree-view details > summary:hover {
+    background-color: var(--cluecumber-row-hover-bg);
+}
+
+.cluecumber-tree-folder-name {
+    color: var(--pico-muted-color);
+    font-style: italic;
+}
+
+.cluecumber-tree-counts {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.cluecumber-tree-count {
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.cluecumber-tree-count-passed {
+    background: color-mix(in srgb, var(--passed-color, #60cc79) 16%, transparent);
+}
+
+.cluecumber-tree-count-failed {
+    background: color-mix(in srgb, var(--failed-color, #fc7180) 20%, transparent);
+}
+
+.cluecumber-tree-count-skipped {
+    background: color-mix(in srgb, var(--skipped-color, #f7c42b) 22%, transparent);
+}
+
+.cluecumber-tree-scenarios {
+    margin: 0 0 0.35rem 1.6rem !important;
+}
+
+.cluecumber-tree-scenarios li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+}
+
+.cluecumber-tree-scenarios a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cluecumber-tree-dot {
+    flex-shrink: 0;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    transform: translateY(-0.05rem);
+}
+
+.cluecumber-tree-dot-passed { background: var(--passed-color, #60cc79); }
+.cluecumber-tree-dot-failed { background: var(--failed-color, #fc7180); }
+.cluecumber-tree-dot-skipped { background: var(--skipped-color, #f7c42b); }
+
+.cluecumber-template :is(.cluecumber-table, .cluecumber-step-name, .tree-view, .cluecumber-multi-run-list, .scenarioHook) a:not(.cluecumber-tag) {
+    text-decoration: none;
+}
+
+.cluecumber-template :is(.cluecumber-table, .cluecumber-step-name, .tree-view, .cluecumber-multi-run-list, .scenarioHook) a:not(.cluecumber-tag):is(:hover, :focus-visible) {
     text-decoration: underline;
 }
 
@@ -1928,10 +2371,6 @@ span.nobr {
     hyphens: none;
 }
 
-td.noKey {
-    white-space: normal !important;
-}
-
 a.anchor {
     display: block;
     position: relative;
@@ -1965,7 +2404,7 @@ pre.embedding-content.embedded-txt {
     max-height: var(--cluecumber-attachment-content-max-height);
     overflow: auto;
     font-family: var(--cluecumber-font-family-mono);
-    font-size: var(--cluecumber-font-size-small);
+    font-size: var(--cluecumber-text-sm);
     line-height: 1.45;
     background: color-mix(in srgb, var(--pico-muted-border-color) 22%, var(--pico-background-color));
     border-top: var(--cluecumber-border);
@@ -1992,6 +2431,11 @@ pre.embedding-content.embedded-txt {
     width: 100%;
 }
 
+.embedded-html {
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+}
+
 .embedded-html.is-pending-size:not(.is-sized) {
     visibility: hidden;
     height: 0;
@@ -2011,14 +2455,6 @@ pre.embedding-content.embedded-txt {
 .embedded-html.is-sized.is-capped {
     max-height: var(--cluecumber-attachment-content-max-height);
     overflow-y: auto;
-}
-
-.stepGroup-hasHooks .stepGroup-step > .stepHookRow > .row {
-    padding-block: 0.45rem;
-}
-
-.stepGroup-step > .stepHookRow {
-    grid-column: 1 / -1;
 }
 
 .cluecumber-embedded-view-page {
@@ -2182,10 +2618,25 @@ pre.embedding-content.embedded-txt {
         margin: 0.35rem 0;
     }
 
-    .cluecumber-step-name,
-    .cluecumber-step-duration,
-    .cluecumber-step-status {
+    .cluecumber-step-name {
         grid-column: span 12;
+    }
+
+    .cluecumber-step-duration {
+        grid-column: span 10;
+        text-align: left;
+    }
+
+    .cluecumber-step-status {
+        grid-column: span 2;
+    }
+
+    .row[class*="table-row-"] {
+        row-gap: 0.25rem;
+    }
+
+    .stepHookRow > .row > :is(.cluecumber-step-full, .scenarioOutputs, .scenarioAttachment) {
+        margin-inline-start: 0;
     }
 
     [data-cluecumber-item="chart"] {
@@ -2195,5 +2646,10 @@ pre.embedding-content.embedded-txt {
     .cluecumber-card .cluecumber-table.dataTable {
         table-layout: auto;
         min-width: 38rem;
+    }
+
+    .cluecumber-feature-cell {
+        white-space: normal;
+        line-height: 1.35;
     }
 }

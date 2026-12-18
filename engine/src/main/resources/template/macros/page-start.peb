@@ -47,7 +47,6 @@ limitations under the License.
                         <div class="cluecumber-page-intro-title">
                             {% if headline != "" %}
                                 <div class="cluecumber-page-headlines">
-                                    <h1>{{ headline }}</h1>
                                     {% if preheadline != "" %}
                                         <p class="cluecumber-preheadline">
                                             <span data-toggle="tooltip" title="{{ subsubheadline }}">
@@ -59,6 +58,7 @@ limitations under the License.
                                             </span>
                                         </p>
                                     {% endif %}
+                                    <h1>{{ headline }}</h1>
                                     {% if subheadline != "" %}
                                         <p class="cluecumber-subheadline white-space-pre-wrap">{{ subheadline }}</p>
                                     {% endif %}

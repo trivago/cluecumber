@@ -44,25 +44,40 @@
                                 {% endif %}
                                 <th class="cluecumber-col-feature">Feature</th>
                                 <th class="cluecumber-col-scenario">Scenario</th>
-                                <th class="cluecumber-align-center cluecumber-col-started">Started</th>
-                                <th class="cluecumber-align-center cluecumber-col-duration">Duration</th>
+                                <th class="cluecumber-align-right cluecumber-col-started">Started</th>
+                                <th class="cluecumber-align-right cluecumber-col-duration">Duration</th>
                                 {% if allRequested %}
                                     <th class="cluecumber-align-center cluecumber-col-status">Status</th>
                                 {% endif %}
                             </tr>
                             </thead>
                             <tbody>
+                            {% set firstStartDate = "" %}
+                            {% set multipleStartDates = false %}
+                            {% for report in reports %}
+                                {% for element in report.elements %}
+                                    {% if (skippedRequested and element.skipped) or (failedRequested and element.failed) or (passedRequested and element.passed) or allRequested %}
+                                        {% if element.startDateString is not empty %}
+                                            {% if firstStartDate == "" %}
+                                                {% set firstStartDate = element.startDateString %}
+                                            {% elseif element.startDateString != firstStartDate %}
+                                                {% set multipleStartDates = true %}
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% endfor %}
                             {% set counter = 0 %}
                             {% for report in reports %}
                                 {% for element in report.elements %}
                                     {% set counter = counter + 1 %}
                                     {% if (skippedRequested and element.skipped) or (failedRequested and element.failed) or (passedRequested and element.passed) or allRequested %}
-                                        <tr class="table-row-{{ element.status.statusString }}">
+                                        <tr class="table-row-{{ element.status.basicStatus().statusString }}">
                                             {% if allRequested %}
                                                 <td class="cluecumber-align-right">{{ counter }}</td>
                                             {% endif %}
                                             <td class="cluecumber-feature-cell">
-                                                <span data-toggle="tooltip" data-html="true" title="{{ common.reportTooltip(report.uri, report.description)|raw }}">
+                                                <span data-toggle="tooltip" data-html="true" title="<strong>{{ report.name }}</strong><br />{{ common.reportTooltip(report.uri, report.description)|raw }}">
                                                     <a href="pages/feature-scenarios/feature_{{ report.featureIndex }}.html">{{ report.name }}</a>
                                                 </span>
                                             </td>
@@ -112,13 +127,17 @@
                                                     </div>
                                                 {% endif %}
                                             </td>
-                                            <td class="cluecumber-align-center cluecumber-text-small cluecumber-datetime" data-order="{{ element.startTimestamp }}">
+                                            <td class="cluecumber-align-right cluecumber-text-small cluecumber-datetime" data-order="{{ element.startTimestamp }}"
+                                                title="{{ element.startDateString }} {{ element.startTimeString }}">
                                                 {% if element.isMultiRunParent() %}
                                                     <span class="cluecumber-run-badge cluecumber-text-small">Latest</span><br>
                                                 {% endif %}
-                                                {{ element.startDateString }}<br>{{ element.startTimeString }}
+                                                {% if multipleStartDates %}
+                                                    <span class="cluecumber-datetime-date">{{ element.startDateString }}</span><br>
+                                                {% endif %}
+                                                {{ element.startTimeString }}
                                             </td>
-                                            <td class="cluecumber-align-center cluecumber-text-small cluecumber-duration" data-order="{{ element.totalDuration }}">
+                                            <td class="cluecumber-align-right cluecumber-text-small cluecumber-duration" data-order="{{ element.totalDuration }}">
                                                 <span class="nobr">{{ element.returnTotalDurationString() }}</span>
                                             </td>
                                             {% if allRequested %}

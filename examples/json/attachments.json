@@ -3,7 +3,7 @@
     "line": 2,
     "elements": [
       {
-        "start_timestamp": "2025-05-05T14:14:34.000Z",
+        "start_timestamp": "2025-05-05T14:04:20.606Z",
         "before": [
           {
             "result": {
@@ -17,7 +17,7 @@
         ],
         "line": 477,
         "name": "Attachment test",
-        "start_timestamp": "2025-05-05T14:41:48.000Z",
+        "start_timestamp": "2025-05-05T14:05:02.606Z",
         "description": "",
         "id": "dummy-stp-sanity-feature;login-test",
         "after": [
@@ -121,7 +121,7 @@
       }
     ],
     "name": "Attachments",
-    "start_timestamp": "2025-05-05T14:41:48.000Z",
+    "start_timestamp": "2025-05-05T14:05:02.606Z",
     "description": "",
     "id": "Scenario containing attachments",
     "keyword": "Feature",

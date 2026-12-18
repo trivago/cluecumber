@@ -28,6 +28,7 @@ public class Options {
     private List<String> events;
     private Boolean responsive;
     private Boolean maintainAspectRatio;
+    private String indexAxis;
 
     /**
      * Default constructor.
@@ -124,5 +125,23 @@ public class Options {
      */
     public void setMaintainAspectRatio(final Boolean maintainAspectRatio) {
         this.maintainAspectRatio = maintainAspectRatio;
+    }
+
+    /**
+     * Get the index axis ("x" for vertical bars, "y" for horizontal bars).
+     *
+     * @return The index axis or null for the default.
+     */
+    public String getIndexAxis() {
+        return indexAxis;
+    }
+
+    /**
+     * Set the index axis ("x" for vertical bars, "y" for horizontal bars).
+     *
+     * @param indexAxis The index axis.
+     */
+    public void setIndexAxis(final String indexAxis) {
+        this.indexAxis = indexAxis;
     }
 }

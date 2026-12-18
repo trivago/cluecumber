@@ -17,14 +17,26 @@ public class RenderingUtilsTest {
     @Test
     public void convertNanosecondsToTimeStringTest() {
         String timeString = RenderingUtils.convertNanosecondsToTimeString(1234567890000L);
-        assertEquals(timeString, "20m 34s 567ms");
+        assertEquals(timeString, "20m 34s");
+    }
+
+    @Test
+    public void convertNanosecondsToTimeStringShortDurationsTest() {
+        assertEquals("0 ms", RenderingUtils.convertNanosecondsToTimeString(0L));
+        assertEquals("0 ms", RenderingUtils.convertNanosecondsToTimeString(-5L));
+        assertEquals("179 ms", RenderingUtils.convertNanosecondsToTimeString(179_400_000L));
+        assertEquals("999 ms", RenderingUtils.convertNanosecondsToTimeString(999_999_999L));
+        assertEquals("1.0 s", RenderingUtils.convertNanosecondsToTimeString(1_000_000_000L));
+        assertEquals("19.3 s", RenderingUtils.convertNanosecondsToTimeString(19_389_000_000L));
+        assertEquals("59.9 s", RenderingUtils.convertNanosecondsToTimeString(59_999_000_000L));
+        assertEquals("1m 00s", RenderingUtils.convertNanosecondsToTimeString(60_000_000_000L));
     }
 
     @Test
     public void convertNanosecondsToTotalTimeStringTest() {
-        assertEquals("0m 05s 000ms", RenderingUtils.convertNanosecondsToTotalTimeString(5_000_000_000L));
-        assertEquals("1h 30m 00s 000ms", RenderingUtils.convertNanosecondsToTotalTimeString(5_400_000_000_000L));
-        assertEquals("1d 2h 30m 05s", RenderingUtils.convertNanosecondsToTotalTimeString(95_405_000_000_000L));
+        assertEquals("5.0 s", RenderingUtils.convertNanosecondsToTotalTimeString(5_000_000_000L));
+        assertEquals("1h 30m 00s", RenderingUtils.convertNanosecondsToTotalTimeString(5_400_000_000_000L));
+        assertEquals("1d 2h 30m", RenderingUtils.convertNanosecondsToTotalTimeString(95_405_000_000_000L));
     }
 
     @Test

@@ -108,9 +108,34 @@ public class Times {
      * @return The time string.
      */
     public String getAverageTimeString() {
-        return RenderingUtils.convertNanosecondsToTimeString(
-                (long) times.stream().mapToLong(v -> v.time).average().orElse(0)
-        );
+        return RenderingUtils.convertNanosecondsToTimeString(getAverageTime());
+    }
+
+    /**
+     * Get the minimum time in nanoseconds.
+     *
+     * @return The minimum time.
+     */
+    public long getMinimumTimeNanoseconds() {
+        return getMinimumTime().time;
+    }
+
+    /**
+     * Get the maximum time in nanoseconds.
+     *
+     * @return The maximum time.
+     */
+    public long getMaximumTimeNanoseconds() {
+        return getMaximumTime().time;
+    }
+
+    /**
+     * Get the average time in nanoseconds.
+     *
+     * @return The average time.
+     */
+    public long getAverageTime() {
+        return (long) times.stream().mapToLong(v -> v.time).average().orElse(0);
     }
 
     static class IndexTime {
